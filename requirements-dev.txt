@@ -1,0 +1,3 @@
+-r scraper/requirements.txt
+pytest>=8
+reportlab>=4

@@ -1,0 +1,28 @@
+{
+  "start_pages": [
+    "https://www.winnipeg.ca/recreation-leisure/fitness-leisure-centres"
+  ],
+  "extra_facility_pages": [],
+  "facility_path_prefix": "/recreation-leisure/",
+  "exclude_page_patterns": [
+    "/registration",
+    "/leisure-guide",
+    "/jobs",
+    "/news"
+  ],
+  "exclude_link_patterns": [
+    "leisure guide",
+    "\\bmap\\b",
+    "\\bfees?\\b",
+    "\\bform\\b",
+    "waiver",
+    "brochure",
+    "floor ?plan",
+    "policy",
+    "rental"
+  ],
+  "facility_aliases": {},
+  "max_pages": 80,
+  "request_delay_seconds": 1.0,
+  "min_session_ratio": 0.5
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnipeg Rec Schedules</title>
+  <meta name="description" content="Drop-in schedules for City of Winnipeg fitness and leisure centres, on one page.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><path d='M8 11h16M8 16h10M8 21h13' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn only-mobile" id="toggle-sidebar" aria-controls="sidebar" aria-expanded="false" title="Choose facilities">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <h1>Winnipeg Rec Schedules</h1>
+    <span class="updated" id="updated"></span>
+  </header>
+
+  <div class="banner" id="sample-banner" hidden>
+    Showing <strong>sample data</strong>. These are not real schedules. Run the update workflow to load the City's PDFs.
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <h2>Facilities</h2>
+        <div class="side-actions">
+          <button class="link-btn" id="select-all">All</button>
+          <button class="link-btn" id="select-none">None</button>
+        </div>
+      </div>
+      <input type="search" id="fac-search" placeholder="Filter facilities" aria-label="Filter facilities">
+      <ul class="fac-list" id="fac-list"></ul>
+
+      <h2 class="side-sub">Activities</h2>
+      <div class="chips" id="cat-chips"></div>
+
+      <details class="status">
+        <summary>Data status</summary>
+        <div id="status-body"></div>
+      </details>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="View">
+          <button data-view="day" aria-pressed="true">Day</button>
+          <button data-view="week" aria-pressed="false">Week</button>
+        </div>
+        <div class="nav">
+          <button class="icon-btn" id="prev" aria-label="Previous">‹</button>
+          <button class="btn" id="today">Today</button>
+          <button class="icon-btn" id="next" aria-label="Next">›</button>
+        </div>
+        <h2 class="range-label" id="range-label"></h2>
+        <input type="date" id="date-pick" aria-label="Pick a date">
+      </div>
+
+      <div class="cal-wrap" id="cal-wrap">
+        <div class="cal" id="cal"></div>
+      </div>
+      <p class="empty" id="empty" hidden></p>
+
+      <footer class="foot">
+        Unofficial. Times are read automatically from the
+        <a id="source-link" href="https://www.winnipeg.ca/recreation-leisure/fitness-leisure-centres" target="_blank" rel="noopener">City of Winnipeg's schedule PDFs</a>
+        and can be wrong or out of date. Check the PDF or call 311 before you go.
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="detail">
+    <form method="dialog">
+      <div id="detail-body"></div>
+      <button class="btn" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

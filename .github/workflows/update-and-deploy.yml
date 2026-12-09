@@ -1,0 +1,83 @@
+name: Update schedules and deploy
+
+on:
+  schedule:
+    # Every day at 11:17 UTC (5:17 am in Winnipeg during CST, 6:17 am during CDT).
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publish even if the sanity check fails"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scraper/**"
+      - "overrides/**"
+      - ".github/workflows/update-and-deploy.yml"
+
+permissions:
+  contents: write   # commit refreshed data back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: Test the parser
+        run: python -m pytest -q
+
+      - name: Download and parse the City's PDFs
+        id: scrape
+        # If the City's site is down or changed, keep the last good data and still deploy.
+        continue-on-error: true
+        run: python -m scraper.build ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit changed schedules
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/schedules.json site/data/report.json data/raw || true
+          if git diff --cached --quiet; then
+            echo "No schedule changes."
+          else
+            git commit -m "Update schedules from winnipeg.ca"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Report a failed scrape
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::warning::Scraping failed or the sanity check rejected the result. The site was deployed with the previous data. See the 'Download and parse' step log."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
