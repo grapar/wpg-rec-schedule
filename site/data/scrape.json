@@ -1,8 +1,8 @@
 {
- "last_run_at": "2026-12-09T18:15:10+00:00",
+ "last_run_at": "2026-12-09T18:23:20+00:00",
  "last_run_ok": true,
  "message": "OK",
- "last_success_at": "2026-12-09T18:15:10+00:00",
+ "last_success_at": "2026-12-09T18:23:20+00:00",
  "facilities": 3,
- "sessions": 272
+ "sessions": 264
 }

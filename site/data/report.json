@@ -7,11 +7,11 @@
    "strategy": "words",
    "counts": {
     "tables": 0,
-    "words": 60,
+    "words": 65,
     "lines": 269
    },
    "status": "ok",
-   "sessions": 60
+   "sessions": 65
   },
   {
    "facility": "Cindy Klassen Recreation Complex Pool",
@@ -21,7 +21,7 @@
    "counts": {
     "tables": 0,
     "words": 50,
-    "lines": 231
+    "lines": 238
    },
    "status": "ok",
    "sessions": 50
@@ -33,11 +33,11 @@
    "strategy": "words",
    "counts": {
     "tables": 0,
-    "words": 50,
+    "words": 41,
     "lines": 210
    },
    "status": "ok",
-   "sessions": 50
+   "sessions": 41
   },
   {
    "facility": "St. James Assiniboia Centennial Pool",
@@ -46,11 +46,11 @@
    "strategy": "words",
    "counts": {
     "tables": 0,
-    "words": 87,
+    "words": 83,
     "lines": 343
    },
    "status": "ok",
-   "sessions": 87
+   "sessions": 83
   },
   {
    "facility": "St. James Assiniboia Centennial Pool",
@@ -60,7 +60,7 @@
    "counts": {
     "tables": 0,
     "words": 25,
-    "lines": 84
+    "lines": 91
    },
    "status": "ok",
    "sessions": 25
