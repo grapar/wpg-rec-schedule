@@ -177,6 +177,11 @@ CATEGORY_RULES = [
 ]
 
 
+# Long-running amenity rows ("Fitness centre 6 a.m. - 8:30 p.m.") are opening
+# hours, not activities: the page shows them as the "open" band.
+AMENITY_RE = re.compile(r"fitness cent(re|er)|weight room|sauna|steam room|hot tub|whirlpool|building|facility", re.I)
+
+
 def categorize(activity: str, area: str | None = None) -> str:
     text = f"{activity} {area or ''}".lower()
     for cat, pattern in CATEGORY_RULES:
@@ -197,7 +202,7 @@ NOISE_RE = re.compile(
 
 
 def clean_label(text: str) -> str:
-    text = re.sub(r"[•●▪■◦*†‡]+", " ", text)
+    text = re.sub(r"[•●▪■◦*†‡_]+", " ", text)
     text = re.sub(r"\s+", " ", text).strip(" -–—:;,|/&")
     return text
 
@@ -205,6 +210,38 @@ def clean_label(text: str) -> str:
 def is_noise(text: str) -> bool:
     t = text.strip()
     return not t or bool(NOISE_RE.search(t)) or not re.search(r"[A-Za-z]", t)
+
+
+def normalize(text: str) -> str:
+    """Repair spacing quirks in the City's PDFs: "5: 45 p.m.", "5 :45", "8:3 0", "6– 8"."""
+    text = text.replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
+    text = re.sub(r"(\d)\s*:\s*(\d)\s(\d)\b", r"\1:\2\3", text)
+    text = re.sub(r"(\d)\s+:\s*(\d)", r"\1:\2", text)
+    text = re.sub(r"(\d):\s+(\d)", r"\1:\2", text)
+    return text
+
+
+# Text that qualifies a time rather than naming an activity.
+MODIFIER_RE = re.compile(r"^(limited space|reduced space|limited lanes?|partial (pool|lanes?)|lanes? available)$", re.I)
+# Parenthetical notes such as "(Starts September 21)" or "(9-19 years)".
+NOTE_RE = re.compile(r"\(([^)]{2,60})\)")
+# Rows that are not activities people drop in to.
+SKIP_ROW_RE = re.compile(r"registration|entry height|closures?", re.I)
+# The fine print under a grid: everything below it is ignored.
+FOOTER_RE = re.compile(
+    r"^(reserve an available|for registration|hours are subject|last updated|\*\s*use of|persons under|track\.|"
+    r"schedules? (is|are) subject|for more information)", re.I)
+
+
+def split_label(text: str) -> tuple[str, str | None]:
+    """'Limited space** (Starts Sept 21)' -> ('', 'Limited space · Starts Sept 21')."""
+    notes = [m.strip() for m in NOTE_RE.findall(text)]
+    text = NOTE_RE.sub(" ", text)
+    text = clean_label(text.replace("*", " "))
+    if text and MODIFIER_RE.match(text):
+        notes.insert(0, text[0].upper() + text[1:].lower())
+        text = ""
+    return text, (" · ".join(notes) or None)
 
 
 def parse_cell(text: str, fallback_label: str | None = None) -> list[tuple[int, int, str]]:
@@ -260,15 +297,21 @@ class Result:
     strategy: str
     sessions: list[dict] = field(default_factory=list)
 
-    def add(self, day: int, smin: int, emin: int, activity: str, area: str | None):
+    def add(self, day: int, smin: int, emin: int, activity: str, area: str | None, note: str | None = None):
         area = clean_label(area) if area else None
+        activity, extra = split_label(activity)
+        note = " · ".join(n for n in (note, extra) if n) or None
+        activity = activity or area or "Drop-in"
+        if area and area.lower() == activity.lower():
+            area = None
         self.sessions.append({
             "day": day,
             "start": fmt(smin),
             "end": fmt(emin),
             "activity": activity[:120],
             "area": area or None,
-            "category": categorize(activity, area),
+            "category": "hours" if (emin - smin >= 240 and AMENITY_RE.search(activity)) else categorize(activity, area),
+            "note": note,
         })
 
     def dedupe(self) -> "Result":
@@ -379,6 +422,17 @@ def _page_lines(page, tol=3):
     return lines
 
 
+def _phrases(ws, max_gap=5.0):
+    """Split a line's words into runs separated by more than a normal space."""
+    out = []
+    for w in ws:
+        if out and w["x0"] - out[-1][-1]["x1"] <= max_gap:
+            out[-1].append(w)
+        else:
+            out.append([w])
+    return out
+
+
 def _line_text(ws) -> str:
     return " ".join(w["text"] for w in ws)
 
@@ -400,71 +454,115 @@ def _area_above(lines, y, max_gap=60) -> str | None:
 
 
 def from_words(pdf, area_hint=None) -> Result:
+    """Grids laid out by position, with day names across the top.
+
+    The City's PDFs come in two shapes, and one rule reads both:
+
+    * pools: a row label on the left ("Lap swim") and times in each day's
+      cell, sometimes headed by a qualifier ("Limited space") or a specific
+      class ("Aqualite-Combo");
+    * fitness: no row labels; each cell is a class name with its time below,
+      and "_" marks an empty cell.
+
+    So the text just above a time names it. A qualifier becomes a note, and
+    with no name above, the row label is used.
+    """
     res = Result("words")
     for page in pdf.pages:
         lines = _page_lines(page)
-        # Find header lines: >= 3 distinct day words on one line.
         headers = []
         for idx, (top, ws) in enumerate(lines):
             day_ws = [(w, day_index(w["text"])) for w in ws if is_day_word(w["text"])]
             if len({d for _, d in day_ws}) >= 3:
                 headers.append((idx, top, day_ws))
-        if headers:
-            for hi, (idx, top, day_ws) in enumerate(headers):
-                end_idx = headers[hi + 1][0] if hi + 1 < len(headers) else len(lines)
-                area = _area_above(lines, top) or area_hint
-                centers = [((w["x0"] + w["x1"]) / 2, d) for w, d in day_ws]
-                centers.sort()
-                gap = (centers[-1][0] - centers[0][0]) / max(len(centers) - 1, 1)
-                label_right = centers[0][0] - gap / 2
-                cols: dict[int, list[str]] = {d: [] for _, d in centers}
-                col_tops: dict[int, list[float]] = {d: [] for _, d in centers}
-                labels: list[tuple[float, str]] = []
-                for ltop, ws in lines[idx + 1: end_idx]:
-                    label_ws = [w for w in ws if (w["x0"] + w["x1"]) / 2 < label_right]
-                    if label_ws:
-                        t = clean_label(_line_text(label_ws))
-                        if t and not is_noise(t):
-                            if labels and ltop - labels[-1][0] < 14 and not TIME_RANGE_RE.search(t):
-                                labels[-1] = (labels[-1][0], labels[-1][1] + " " + t)
-                            else:
-                                labels.append((ltop, t))
-                    by_col: dict[int, list] = {}
-                    for w in ws:
-                        cx = (w["x0"] + w["x1"]) / 2
-                        if cx < label_right:
-                            continue
-                        d = min(centers, key=lambda c: abs(c[0] - cx))[1]
-                        by_col.setdefault(d, []).append(w)
-                    for d, cws in by_col.items():
-                        cols[d].append(_line_text(cws))
-                        col_tops[d].append(ltop)
+        for hi, (idx, top, day_ws) in enumerate(headers):
+            end_idx = headers[hi + 1][0] if hi + 1 < len(headers) else len(lines)
+            centers = sorted(((w["x0"] + w["x1"]) / 2, d) for w, d in day_ws)
+            gap = (centers[-1][0] - centers[0][0]) / max(len(centers) - 1, 1)
+            label_right = centers[0][0] - gap / 2
+            cols: dict[int, list[tuple[float, str]]] = {d: [] for _, d in centers}
+            labels: list[tuple[float, str]] = []
+            for ltop, ws in lines[idx + 1: end_idx]:
+                if FOOTER_RE.search(clean_label(_line_text(ws))):
+                    break
+                label_ws = [w for w in ws if (w["x0"] + w["x1"]) / 2 < label_right]
+                if label_ws:
+                    t = clean_label(_line_text(label_ws))
+                    if t and not is_noise(t) and not TIME_RANGE_RE.search(normalize(t)):
+                        if labels and ltop - labels[-1][0] < 14:
+                            labels[-1] = (labels[-1][0], labels[-1][1] + " " + t)
+                        else:
+                            labels.append((ltop, t))
+                by_col: dict[int, list] = {}
+                for phrase in _phrases(ws):
+                    # Place a phrase by where it starts, so a long cell that
+                    # runs toward the next column stays in its own.
+                    x = phrase[0]["x0"] + 2
+                    if (phrase[0]["x0"] + phrase[0]["x1"]) / 2 < label_right:
+                        continue
+                    d = min(centers, key=lambda c: abs(c[0] - gap / 2 - x) if x >= c[0] - gap / 2 else 1e9)[1]
+                    by_col.setdefault(d, []).extend(phrase)
+                for d, cws in by_col.items():
+                    cols[d].append((ltop, _line_text(cws)))
 
-                def label_at(y):
-                    best = None
-                    for lt, t in labels:
-                        if lt <= y + 2:
-                            best = t
-                    return best
+            def band(y):
+                """Index and text of the row label whose band contains y."""
+                best = (-1, None)
+                for i, (lt, t) in enumerate(labels):
+                    if lt <= y + 2:
+                        best = (i, t)
+                return best
 
-                for d in cols:
-                    # Split a column into blocks at each line that starts a time.
-                    block, block_top = [], None
-                    blocks = []
-                    for text, t in zip(cols[d], col_tops[d]):
-                        if TIME_RANGE_RE.search(text) and block and TIME_RANGE_RE.search(" ".join(block)):
-                            # New time range starts; keep activity text that
-                            # trailed the previous time in the previous block.
-                            blocks.append((block_top, "\n".join(block)))
-                            block, block_top = [], None
-                        if block_top is None:
-                            block_top = t
-                        block.append(text)
-                    if block:
-                        blocks.append((block_top, "\n".join(block)))
-                    for bt, text in blocks:
-                        for smin, emin, act in parse_cell(text, fallback_label=label_at(bt)):
-                            res.add(d, smin, emin, act, area)
+            # Usually the name sits above its time. If there are no row labels
+            # and most columns open with a time, names are below: read upward.
+            def starts_with_time(items):
+                for _, t in items:
+                    if clean_label(t):
+                        return bool(TIME_RANGE_RE.search(normalize(t)))
+                return False
+            below = not labels and sum(starts_with_time(v) for v in cols.values()) > len(cols) / 2
+
+            for d, items in cols.items():
+                if below:
+                    items = list(reversed(items))
+                pending: list[str] = []
+                cur_band = None
+                last = None  # most recent session in this column, for trailing notes
+                for ltop, raw in items:
+                    bi, row = band(ltop)
+                    if bi != cur_band:
+                        pending, cur_band = [], bi
+                    if row and SKIP_ROW_RE.search(row):
+                        continue
+                    text = normalize(raw)
+                    matches = [m for m in TIME_RANGE_RE.finditer(text) if parse_time_range(m)]
+                    if not matches:
+                        t = clean_label(text)
+                        if not t:            # "_" or blank: an empty cell
+                            pending = []
+                        elif NOTE_RE.fullmatch(t.strip()) and last is not None and not pending:
+                            n = NOTE_RE.fullmatch(t.strip()).group(1).strip()
+                            last["note"] = " · ".join(x for x in (last.get("note"), n) if x)
+                        elif not is_noise(t):
+                            pending.append(t)
+                        continue
+                    pos = 0
+                    for m in matches:
+                        before = clean_label(text[pos:m.start()])
+                        if before:
+                            pending.append(before)
+                        smin, emin = parse_time_range(m)
+                        res.add(d, smin, emin, " ".join(pending), row)
+                        last = res.sessions[-1]
+                        pending = []
+                        pos = m.end()
+                    after = text[pos:].strip()
+                    if after:
+                        if NOTE_RE.fullmatch(after) and last is not None:
+                            n = NOTE_RE.fullmatch(after).group(1).strip()
+                            last["note"] = " · ".join(x for x in (last.get("note"), n) if x)
+                        elif clean_label(after):
+                            pending.append(clean_label(after))
     return res.dedupe()
 
 
@@ -555,24 +653,60 @@ def _closure_date(mon: str, day: str, yr: str | None, date_range) -> str | None:
         return None
 
 
+CLOSURE_HEAD_RE = re.compile(r"\b(facility closures?|closures?|no classes|holiday hours|closed)\s*:", re.I)
+
+
 def find_closures(text: str, date_range: tuple[str, str] | None) -> list[dict]:
-    """Lines mentioning "closed" plus a date: shown as a warning in the UI."""
+    """Dates the PDF lists as closures: shown as a warning in the UI.
+
+    Either a line says "closed" next to a date, or dates follow a heading such
+    as "Facility closures:" / "No Classes:" within the next few lines.
+    """
     out = []
-    for line in text.split("\n"):
-        if not re.search(r"\bclos(ed|ure)\b", line, re.I):
+    lines = [l.strip() for l in text.split("\n")]
+    in_block = 0
+    prev = ""
+    dangling = ""   # "Thanksgiving Day -" waiting for its date on a later line
+    for line in lines:
+        if CLOSURE_HEAD_RE.search(line) and not SINGLE_DATE_RE.search(line):
+            in_block = 10           # a heading with its dates on the lines below
+        elif in_block:
+            in_block -= 1
+            if re.match(r"\s*open\b", line, re.I):
+                prev = line
+                continue
+        mentions = re.search(r"\bclos(ed|ure)\b", line, re.I)
+        if not (mentions or in_block):
+            prev = line
             continue
-        note = clean_label(line)[:160]
-        for m in SINGLE_DATE_RE.finditer(line):
+        # "Schedule effective September 27 - December 12" is not a closure.
+        scan = DATE_RANGE_RE.sub(" ", normalize(line))
+        scan = re.sub(r"schedule effective.*", " ", scan, flags=re.I)
+        found = list(SINGLE_DATE_RE.finditer(scan))
+        if not found:
+            if normalize(line).rstrip().endswith("-"):
+                dangling = line
+            prev = line
+            continue
+        label = clean_label(CLOSURE_HEAD_RE.sub(" ", line))
+        if dangling:
+            label = clean_label(dangling + " " + label)
+            dangling = ""
+        elif prev and len(clean_label(SINGLE_DATE_RE.sub(" ", label))) < 12:
+            label = clean_label(prev + " " + label)
+        note = label[:160]
+        for m in found:
             mon, day, yr = m.groups()
             days = [day]
             # "December 24, 25 and 26": extra day numbers after the first.
-            more = re.match(r"((?:\s*(?:,|and|&)\s*\d{1,2}\b(?![:\d]))+)", line[m.end():])
+            more = re.match(r"((?:\s*(?:,|and|&)\s*\d{1,2}\b(?![:\d]))+)", scan[m.end():])
             if more and not yr:
                 days += re.findall(r"\d{1,2}", more.group(1))
             for d in days:
                 iso = _closure_date(mon, d, yr, date_range)
                 if iso:
                     out.append({"date": iso, "note": note})
+        prev = line
     seen, uniq = set(), []
     for c in out:
         if c["date"] not in seen:
@@ -588,8 +722,17 @@ def find_closures(text: str, date_range: tuple[str, str] | None) -> list[dict]:
 STRATEGIES = [from_tables, from_words, from_lines]
 
 
+class _Pages:
+    """A pdf-like holder of cleaned pages."""
+
+    def __init__(self, pages):
+        self.pages = pages
+
+
 def parse_pdf(path: str, area_hint: str | None = None) -> dict:
-    with pdfplumber.open(path) as pdf:
+    with pdfplumber.open(path) as raw:
+        # Bold text in these PDFs is drawn twice, which reads as "BBoolldd".
+        pdf = _Pages([p.dedupe_chars(tolerance=1) for p in raw.pages])
         text = "\n".join((p.extract_text() or "") for p in pdf.pages)
         results = []
         for strat in STRATEGIES:

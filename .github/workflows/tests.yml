@@ -3,7 +3,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches-ignore: [main, Main]
+    branches-ignore: [main]
 
 jobs:
   test:
