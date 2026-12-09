@@ -14,7 +14,6 @@ const FACILITY_COLORS = [
 ];
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const STORE_KEY = "wpg-rec-schedule:v1";
-const THEME_KEY = "wpg-rec-theme";
 // Must match the cron in .github/workflows/update-and-deploy.yml ("17 11 * * 1").
 const SCRAPE_WEEKDAY_UTC = 1, SCRAPE_HOUR_UTC = 11, SCRAPE_MINUTE_UTC = 17;
 const CHECK_SVG = () => {
@@ -495,29 +494,6 @@ function renderScrape() {
   $("#data-list").replaceChildren(...rows.flatMap(([k, v, cls]) => [h("dt", {}, k), h("dd" + (cls ? "." + cls : ""), {}, v)]));
 }
 
-// ---------------------------------------------------------------- theme
-
-function applyTheme(mode) {
-  const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  const btn = $("#theme-btn");
-  btn.dataset.mode = mode;
-  const label = { auto: "Theme: match system", light: "Theme: light", dark: "Theme: dark" }[mode];
-  btn.setAttribute("aria-label", `${label}. Click to change.`);
-  btn.title = label;
-}
-
-function initTheme() {
-  let mode = localStorage.getItem(THEME_KEY) || "auto";
-  applyTheme(mode);
-  $("#theme-btn").addEventListener("click", () => {
-    mode = { auto: "light", light: "dark", dark: "auto" }[mode];
-    localStorage.setItem(THEME_KEY, mode);
-    applyTheme(mode);
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
-}
-
 // ---------------------------------------------------------------- events
 
 function bind() {
@@ -561,7 +537,6 @@ function scrollToNow() {
 }
 
 async function main() {
-  initTheme();
   loadState();
   bind();
   let data;

@@ -15,7 +15,7 @@ as a calendar, instead of a separate PDF per facility.
 - **Last scraped** is shown in the header (green = OK, amber = not scraped yet
   or a weekly run looks missed, red = the last scrape failed and older data is
   shown). The sidebar's **Data** panel gives the exact time and the next check.
-- **Dark mode**: the header button cycles Auto (follows the device) → Light → Dark.
+- Dark theme throughout.
 - Keyboard: ← → to move, `t` for today, `d` / `w` to switch views.
 
 The site is plain HTML, CSS and JavaScript with no build step. A weekly GitHub

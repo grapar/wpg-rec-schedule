@@ -1,39 +1,5 @@
 /* ------------------------------------------------------------------ theme */
 :root {
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --panel-2: #f2f3f6;
-  --text: #16181d;
-  --muted: #6b7280;
-  --faint: #9aa1ad;
-  --line: #eceef2;
-  --line-strong: #dfe2e8;
-  --accent: #5b5bd6;
-  --accent-soft: #ededfc;
-  --accent-text: #ffffff;
-  --ok: #18a058;
-  --warn: #d68a00;
-  --bad: #e5484d;
-  --now: #e5484d;
-  --shadow: 0 1px 2px rgb(16 24 40 / .04), 0 1px 3px rgb(16 24 40 / .06);
-  --shadow-lg: 0 12px 32px rgb(16 24 40 / .14), 0 2px 6px rgb(16 24 40 / .06);
-  --tint: 13%;
-  --tint-hover: 20%;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --hour: 56px;
-  --gutter: 58px;
-
-  --c-swim: #2f6fec;
-  --c-fitness: #f0663b;
-  --c-gym: #18a058;
-  --c-skate: #8b5cf6;
-  --c-track: #0ea5b7;
-  --c-other: #6b7280;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   --bg: #0e1014;
   --panel: #16191f;
   --panel-2: #1d2128;
@@ -60,6 +26,10 @@
   --c-skate: #a98bff;
   --c-track: #2fc6d6;
   --c-other: #9aa3af;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --hour: 56px;
+  --gutter: 58px;
   color-scheme: dark;
 }
 
@@ -128,10 +98,6 @@ a { color: var(--accent); }
 .status-dot.warn { background: var(--warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 20%, transparent); }
 .status-dot.bad { background: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 20%, transparent); }
 
-#theme-btn svg { display: none; }
-#theme-btn[data-mode="light"] .i-sun,
-#theme-btn[data-mode="dark"] .i-moon,
-#theme-btn[data-mode="auto"] .i-auto { display: block; }
 
 .banner {
   margin: 12px 20px 0; padding: 10px 14px;
