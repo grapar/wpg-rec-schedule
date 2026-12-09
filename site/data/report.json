@@ -1,0 +1,69 @@
+{
+ "schedules": [
+  {
+   "facility": "Cindy Klassen Recreation Complex Pool",
+   "title": "September 27 - December 12, 2026",
+   "pdf_url": "https://www.winnipeg.ca/media/4564",
+   "strategy": "words",
+   "counts": {
+    "tables": 0,
+    "words": 60,
+    "lines": 269
+   },
+   "status": "ok",
+   "sessions": 60
+  },
+  {
+   "facility": "Cindy Klassen Recreation Complex Pool",
+   "title": "September 8 - December 19, 2026",
+   "pdf_url": "https://www.winnipeg.ca/media/4565",
+   "strategy": "words",
+   "counts": {
+    "tables": 0,
+    "words": 50,
+    "lines": 231
+   },
+   "status": "ok",
+   "sessions": 50
+  },
+  {
+   "facility": "Sergeant Tommy Prince Place Pool",
+   "title": "September 27 - December 12, 2026",
+   "pdf_url": "https://www.winnipeg.ca/media/4577",
+   "strategy": "words",
+   "counts": {
+    "tables": 0,
+    "words": 50,
+    "lines": 210
+   },
+   "status": "ok",
+   "sessions": 50
+  },
+  {
+   "facility": "St. James Assiniboia Centennial Pool",
+   "title": "September 27 - December 12, 2026",
+   "pdf_url": "https://www.winnipeg.ca/media/4581",
+   "strategy": "words",
+   "counts": {
+    "tables": 0,
+    "words": 87,
+    "lines": 343
+   },
+   "status": "ok",
+   "sessions": 87
+  },
+  {
+   "facility": "St. James Assiniboia Centennial Pool",
+   "title": "September 8 - December 19, 2026",
+   "pdf_url": "https://www.winnipeg.ca/media/4583",
+   "strategy": "words",
+   "counts": {
+    "tables": 0,
+    "words": 25,
+    "lines": 84
+   },
+   "status": "ok",
+   "sessions": 25
+  }
+ ]
+}

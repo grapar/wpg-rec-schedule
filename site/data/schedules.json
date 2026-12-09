@@ -1,2744 +1,1337 @@
 {
- "generated_at": "2026-12-09T16:18:25+00:00",
+ "generated_at": "2026-12-09T18:10:54+00:00",
  "source": "https://www.winnipeg.ca/recreation-leisure/fitness-leisure-centres",
- "sample": true,
+ "sample": false,
  "facilities": [
   {
-   "id": "example-north-leisure-centre",
-   "name": "Example North Leisure Centre",
-   "url": null,
-   "address": null,
+   "id": "cindy-klassen-recreation-complex-pool",
+   "name": "Cindy Klassen Recreation Complex Pool",
+   "url": "https://www.winnipeg.ca/recreation-leisure/pools/indoor-pools/cindy-klassen-recreation-complex-pool",
+   "address": "999 Sargent Ave",
    "schedules": [
     {
-     "title": "Sample schedule (fictional)",
+     "title": "September 27 - December 12, 2026",
      "season": null,
-     "pdf_url": null,
-     "valid_from": "2026-09-10",
-     "valid_to": "2027-03-09",
-     "closures": [
-      {
-       "date": "2026-12-25",
-       "note": "Closed December 25 (sample)"
-      }
-     ],
+     "pdf_url": "https://www.winnipeg.ca/media/4564",
+     "valid_from": "2026-09-27",
+     "valid_to": "2026-12-12",
+     "closures": [],
      "sessions": [
       {
        "day": 0,
        "start": "06:00",
-       "end": "21:30",
-       "activity": "Facility hours",
+       "end": "17:00",
+       "activity": "Limited space",
        "area": null,
-       "category": "hours"
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "18:00",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "20:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "09:30",
+       "end": "15:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "17:00",
+       "end": "20:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "19:30",
+       "end": "21:00",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
       },
       {
        "day": 1,
        "start": "06:00",
-       "end": "21:30",
-       "activity": "Facility hours",
+       "end": "10:00",
+       "activity": "Public swim Dive area",
        "area": null,
-       "category": "hours"
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "17:00",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "20:00",
+       "activity": "up-to-date schedule 15 years with adult",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 1,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "11:00",
+       "end": "21:00",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "11:15",
+       "end": "12:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
       },
       {
        "day": 2,
        "start": "06:00",
-       "end": "21:30",
-       "activity": "Facility hours",
+       "end": "18:00",
+       "activity": "Limited space",
        "area": null,
-       "category": "hours"
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "20:00",
+       "activity": "information. supervision. Use of track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "10:00",
+       "end": "13:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "17:00",
+       "end": "20:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "18:00",
+       "end": "20:30",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "19:00",
+       "end": "20:45",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
       },
       {
        "day": 3,
        "start": "06:00",
-       "end": "21:30",
-       "activity": "Facility hours",
+       "end": "10:00",
+       "activity": "Public swim Dive area",
        "area": null,
-       "category": "hours"
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "17:00",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "17:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "20:00",
+       "activity": "restricted to those",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 3,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "11:00",
+       "end": "18:00",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "11:15",
+       "end": "12:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
       },
       {
        "day": 4,
        "start": "06:00",
-       "end": "21:30",
-       "activity": "Facility hours",
+       "end": "17:00",
+       "activity": "Limited space",
        "area": null,
-       "category": "hours"
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "18:00",
+       "activity": "Public swim Dive area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "20:00",
+       "activity": "8 years of age and over. Last updated",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "21:00",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 4,
+       "start": "09:45",
+       "end": "15:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
       },
       {
        "day": 5,
-       "start": "05:30",
-       "end": "17:00",
-       "activity": "Facility hours",
+       "start": "07:00",
+       "end": "09:00",
+       "activity": "Public swim Dive area",
        "area": null,
-       "category": "hours"
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "14:30",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "17:30",
+       "activity": "Persons under the September 25, 2026",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "18:30",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 5,
+       "start": "08:00",
+       "end": "14:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "09:00",
+       "end": "14:00",
+       "activity": "Public swim Shallow area",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "13:00",
+       "end": "14:30",
+       "activity": "Free swim",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "14:30",
+       "end": "18:00",
+       "activity": "Free youth swim",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "18:30",
+       "end": "21:45",
+       "activity": "Reduced admission fees",
+       "area": null,
+       "category": "other"
       },
       {
        "day": 6,
-       "start": "05:30",
-       "end": "17:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 0,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
        "start": "07:00",
        "end": "09:00",
-       "activity": "Lane Swim",
+       "activity": "Public swim Shallow area",
        "area": null,
        "category": "swim"
       },
       {
-       "day": 0,
-       "start": "07:30",
-       "end": "09:30",
-       "activity": "Leisure Swim",
+       "day": 6,
+       "start": "07:00",
+       "end": "17:30",
+       "activity": "go to Call 311 or visit restricted to those over 16 supervised by an adult.",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "07:00",
+       "end": "18:30",
+       "activity": "Fitness centre / Track",
+       "area": null,
+       "category": "track"
+      },
+      {
+       "day": 6,
+       "start": "07:00",
+       "end": "18:30",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "12:00",
+       "activity": "Public lap area 25 meters",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "12:00",
+       "end": "18:30",
+       "activity": "Limited space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "13:30",
+       "end": "16:30",
+       "activity": "Public swim Dive area",
        "area": null,
        "category": "swim"
       },
       {
-       "day": 0,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Yoga",
+       "day": 6,
+       "start": "16:30",
+       "end": "18:30",
+       "activity": "Public swim Shallow area",
        "area": null,
+       "category": "swim"
+      }
+     ],
+     "parse": {
+      "strategy": "words",
+      "counts": {
+       "tables": 0,
+       "words": 60,
+       "lines": 269
+      },
+      "status": "ok"
+     }
+    },
+    {
+     "title": "September 8 - December 19, 2026",
+     "season": null,
+     "pdf_url": "https://www.winnipeg.ca/media/4565",
+     "valid_from": "2026-09-08",
+     "valid_to": "2026-12-19",
+     "closures": [],
+     "sessions": [
+      {
+       "day": 0,
+       "start": "10:00",
+       "end": "10:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "08:30",
-       "end": "10:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "10:30",
-       "end": "11:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
       },
       {
        "day": 0,
        "start": "11:00",
-       "end": "12:30",
-       "activity": "Yoga",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "11:30",
-       "end": "13:30",
-       "activity": "Weight Room Orientation",
-       "area": null,
+       "end": "11:50",
+       "activity": "Fit For Life",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 0,
        "start": "12:00",
+       "end": "12:50",
+       "activity": "Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "13:00",
        "end": "14:00",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "12:30",
-       "end": "14:30",
-       "activity": "Yoga",
-       "area": null,
+       "activity": "Zumbathon",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 0,
-       "start": "15:00",
+       "start": "14:30",
        "end": "16:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Yoga",
-       "area": null,
+       "activity": "(Scheduled October 12) Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 0,
-       "start": "16:30",
-       "end": "17:30",
-       "activity": "Spin",
-       "area": null,
+       "start": "17:00",
+       "end": "17:50",
+       "activity": "Cardio Core & More",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
-       "day": 1,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Yoga",
-       "area": null,
+       "day": 0,
+       "start": "18:00",
+       "end": "18:45",
+       "activity": "Pilates",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
-       "day": 1,
-       "start": "07:00",
-       "end": "09:00",
-       "activity": "Yoga",
-       "area": null,
-       "category": "fitness"
+       "day": 0,
+       "start": "18:50",
+       "end": "19:50",
+       "activity": "_ _ _ space using your Active go to change. Call 311 or visit",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 1,
        "start": "09:00",
-       "end": "09:45",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "11:45",
-       "end": "12:30",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 1,
-       "start": "14:30",
-       "end": "16:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "16:30",
-       "end": "18:30",
-       "activity": "Spin",
-       "area": null,
+       "end": "09:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 1,
-       "start": "19:00",
-       "end": "20:00",
-       "activity": "Weight Room Orientation",
-       "area": null,
+       "start": "10:00",
+       "end": "10:50",
+       "activity": "Bone Building",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "10:00",
+       "end": "11:00",
+       "activity": "Deep Aqua",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "10:00",
+       "end": "11:00",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
-       "day": 2,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Leisure Swim",
-       "area": null,
+       "day": 1,
+       "start": "11:00",
+       "end": "11:50",
+       "activity": "Total Body Conditioning",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "11:05",
+       "end": "11:50",
+       "activity": "Aqualite Shallow",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "11:15",
+       "end": "12:00",
+       "activity": "Pilates",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "12:15",
+       "end": "13:00",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "17:00",
+       "end": "17:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "18:00",
+       "end": "18:50",
+       "activity": "_ Living membership, go to winnipeg.ca/cms/recreation/leisure/registration.stm. winnipeg.ca/pools for",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "swim"
       },
       {
        "day": 2,
-       "start": "07:30",
-       "end": "08:30",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Yoga",
-       "area": null,
+       "start": "10:00",
+       "end": "10:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 2,
        "start": "11:00",
-       "end": "12:00",
-       "activity": "Spin",
-       "area": null,
+       "end": "11:50",
+       "activity": "Total Body Conditioning",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 2,
-       "start": "12:30",
-       "end": "14:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
+       "start": "12:05",
+       "end": "12:50",
+       "activity": "Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
       },
       {
        "day": 2,
        "start": "13:00",
-       "end": "15:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
+       "end": "14:00",
+       "activity": "Cardio Core & More",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
       },
       {
        "day": 2,
        "start": "16:30",
-       "end": "18:00",
-       "activity": "Spin",
-       "area": null,
+       "end": "17:15",
+       "activity": "(Starts September 23) Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 2,
        "start": "17:00",
-       "end": "17:45",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
+       "end": "17:50",
+       "activity": "Abs/Butts/Thighs",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 2,
-       "start": "19:45",
-       "end": "20:45",
-       "activity": "Yoga",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "07:00",
-       "end": "09:00",
-       "activity": "Spin",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "09:30",
-       "end": "10:15",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "10:15",
-       "end": "11:00",
-       "activity": "Spin",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "10:45",
-       "end": "11:45",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 3,
-       "start": "13:45",
-       "end": "15:15",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 3,
-       "start": "15:15",
-       "end": "16:45",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 3,
-       "start": "16:45",
-       "end": "18:15",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "18:15",
-       "end": "20:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "18:45",
-       "end": "19:30",
-       "activity": "Spin",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "19:30",
-       "end": "20:30",
-       "activity": "Weight Room Orientation",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Spin",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "07:00",
-       "end": "08:30",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Yoga",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "10:00",
-       "end": "11:30",
-       "activity": "Weight Room Orientation",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "13:30",
-       "end": "15:00",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "15:00",
-       "end": "16:30",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 4,
-       "start": "16:30",
-       "end": "17:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
        "start": "17:15",
        "end": "18:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "18:15",
-       "end": "19:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "06:00",
-       "end": "07:00",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "10:00",
-       "end": "12:00",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "14:00",
-       "end": "15:00",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Pickleball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 6,
-       "start": "08:15",
-       "end": "10:15",
-       "activity": "Weight Room Orientation",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "10:45",
-       "end": "12:15",
-       "activity": "Spin",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "12:45",
-       "end": "14:15",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "14:45",
-       "end": "15:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "15:15",
-       "end": "16:45",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      }
-     ],
-     "parse": {
-      "strategy": "sample",
-      "counts": {},
-      "status": "ok"
-     }
-    }
-   ]
-  },
-  {
-   "id": "example-riverside-pool",
-   "name": "Example Riverside Pool",
-   "url": null,
-   "address": null,
-   "schedules": [
-    {
-     "title": "Sample schedule (fictional)",
-     "season": null,
-     "pdf_url": null,
-     "valid_from": "2026-09-10",
-     "valid_to": "2027-03-09",
-     "closures": [
-      {
-       "date": "2026-12-25",
-       "note": "Closed December 25 (sample)"
-      }
-     ],
-     "sessions": [
-      {
-       "day": 0,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "07:30",
-       "end": "08:30",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "10:30",
-       "end": "11:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "13:30",
-       "end": "14:15",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "14:15",
-       "end": "15:45",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "15:45",
-       "end": "16:45",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "18:45",
-       "end": "20:15",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "19:15",
-       "end": "20:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "07:45",
-       "end": "09:15",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "09:15",
-       "end": "10:00",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "10:00",
-       "end": "11:00",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "11:00",
-       "end": "11:45",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "13:45",
-       "end": "14:30",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "14:30",
-       "end": "15:30",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "18:30",
-       "end": "20:30",
-       "activity": "Adult Swim",
-       "area": null,
+       "activity": "(Starts September 23) Deep Aqua",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "swim"
       },
       {
        "day": 2,
-       "start": "06:00",
-       "end": "07:30",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "07:30",
-       "end": "09:30",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "10:00",
-       "end": "10:45",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "10:30",
-       "end": "12:00",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "12:00",
-       "end": "14:00",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "14:00",
-       "end": "15:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "15:30",
-       "end": "17:00",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "17:00",
-       "end": "18:00",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "18:30",
-       "end": "20:30",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "19:00",
-       "end": "20:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "19:30",
-       "end": "21:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "08:00",
-       "end": "09:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "10:00",
-       "end": "10:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "10:45",
-       "end": "11:45",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "11:15",
-       "end": "13:15",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "13:45",
-       "end": "15:45",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "17:45",
-       "end": "18:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "18:45",
-       "end": "20:45",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "07:00",
-       "end": "09:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "10:00",
-       "end": "11:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "11:00",
-       "end": "13:00",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "13:00",
-       "end": "14:00",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "14:00",
-       "end": "15:30",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "17:00",
-       "end": "19:00",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "19:30",
-       "end": "20:30",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "06:00",
-       "end": "08:00",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "09:30",
-       "end": "10:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "10:30",
-       "end": "12:00",
-       "activity": "Family Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "14:00",
-       "end": "16:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "14:30",
-       "end": "16:30",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "09:45",
-       "end": "10:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "10:45",
-       "end": "11:30",
-       "activity": "Aquafit Deep",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "11:15",
-       "end": "12:45",
-       "activity": "Adult Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "14:45",
-       "end": "15:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      }
-     ],
-     "parse": {
-      "strategy": "sample",
-      "counts": {},
-      "status": "ok"
-     }
-    }
-   ]
-  },
-  {
-   "id": "example-prairie-recreation-complex",
-   "name": "Example Prairie Recreation Complex",
-   "url": null,
-   "address": null,
-   "schedules": [
-    {
-     "title": "Sample schedule (fictional)",
-     "season": null,
-     "pdf_url": null,
-     "valid_from": "2026-09-10",
-     "valid_to": "2027-03-09",
-     "closures": [
-      {
-       "date": "2026-12-25",
-       "note": "Closed December 25 (sample)"
-      }
-     ],
-     "sessions": [
-      {
-       "day": 0,
-       "start": "06:30",
-       "end": "22:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 1,
-       "start": "06:30",
-       "end": "22:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 2,
-       "start": "06:30",
-       "end": "22:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 3,
-       "start": "06:30",
-       "end": "22:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 4,
-       "start": "06:30",
-       "end": "22:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 5,
-       "start": "06:30",
-       "end": "18:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 6,
-       "start": "06:30",
-       "end": "18:00",
-       "activity": "Facility hours",
-       "area": null,
-       "category": "hours"
-      },
-      {
-       "day": 0,
-       "start": "07:00",
-       "end": "09:00",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 0,
-       "start": "10:30",
-       "end": "12:30",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "13:00",
-       "end": "14:00",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "16:00",
-       "end": "18:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
        "start": "18:00",
        "end": "19:00",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "19:30",
-       "end": "21:00",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "10:00",
-       "end": "11:00",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "11:00",
-       "end": "12:00",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "11:30",
-       "end": "13:00",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "13:00",
-       "end": "14:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 1,
-       "start": "14:00",
-       "end": "15:30",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 1,
-       "start": "17:30",
-       "end": "18:30",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "19:00",
-       "end": "20:00",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 1,
-       "start": "20:00",
-       "end": "21:00",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 2,
-       "start": "06:30",
-       "end": "07:15",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "07:45",
-       "end": "09:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "11:45",
-       "end": "13:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "12:15",
-       "end": "13:15",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 2,
-       "start": "12:45",
-       "end": "13:45",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 2,
-       "start": "13:45",
-       "end": "14:45",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 2,
-       "start": "14:45",
-       "end": "16:15",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 2,
-       "start": "16:15",
-       "end": "17:15",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 3,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "07:45",
-       "end": "08:30",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "08:30",
-       "end": "09:15",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 3,
-       "start": "09:15",
-       "end": "11:15",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 3,
-       "start": "11:15",
-       "end": "12:15",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 3,
-       "start": "11:45",
-       "end": "12:30",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "12:30",
-       "end": "14:00",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "14:00",
-       "end": "15:00",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "14:30",
-       "end": "15:30",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 3,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 3,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 3,
-       "start": "16:30",
-       "end": "17:30",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 3,
-       "start": "19:30",
-       "end": "20:30",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 4,
-       "start": "07:00",
-       "end": "08:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 4,
-       "start": "08:00",
-       "end": "08:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "08:45",
-       "end": "09:30",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 4,
-       "start": "09:15",
-       "end": "11:15",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 4,
-       "start": "13:15",
-       "end": "15:15",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 4,
-       "start": "15:45",
-       "end": "17:15",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 4,
-       "start": "16:15",
-       "end": "17:45",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 4,
-       "start": "18:15",
-       "end": "19:45",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 5,
-       "start": "07:30",
-       "end": "08:30",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "08:30",
-       "end": "09:30",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "09:00",
-       "end": "09:45",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 5,
-       "start": "09:30",
-       "end": "10:30",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 5,
-       "start": "11:00",
-       "end": "11:45",
-       "activity": "Shinny Hockey",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 5,
-       "start": "11:30",
-       "end": "13:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 5,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 6,
-       "start": "06:00",
-       "end": "07:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 6,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "07:30",
-       "end": "09:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "10:00",
-       "end": "11:00",
-       "activity": "Public Skate",
-       "area": null,
-       "category": "skate"
-      },
-      {
-       "day": 6,
-       "start": "11:00",
-       "end": "12:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "11:30",
-       "end": "13:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "12:00",
-       "end": "13:00",
-       "activity": "Zumba",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Walking Track",
-       "area": null,
-       "category": "track"
-      },
-      {
-       "day": 6,
-       "start": "16:00",
-       "end": "16:45",
-       "activity": "Strength & Conditioning",
-       "area": null,
-       "category": "fitness"
-      }
-     ],
-     "parse": {
-      "strategy": "sample",
-      "counts": {},
-      "status": "ok"
-     }
-    }
-   ]
-  },
-  {
-   "id": "example-elm-park-fitness-centre",
-   "name": "Example Elm Park Fitness Centre",
-   "url": null,
-   "address": null,
-   "schedules": [
-    {
-     "title": "Sample schedule (fictional)",
-     "season": null,
-     "pdf_url": null,
-     "valid_from": "2026-09-10",
-     "valid_to": "2027-03-09",
-     "closures": [
-      {
-       "date": "2026-12-25",
-       "note": "Closed December 25 (sample)"
-      }
-     ],
-     "sessions": [
-      {
-       "day": 0,
-       "start": "06:00",
-       "end": "08:00",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 0,
-       "start": "06:30",
-       "end": "07:15",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 0,
-       "start": "07:15",
-       "end": "08:15",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "07:45",
-       "end": "09:45",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 0,
-       "start": "09:45",
-       "end": "11:45",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "12:15",
-       "end": "13:45",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "13:45",
-       "end": "15:45",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "15:45",
-       "end": "17:45",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 0,
-       "start": "18:15",
-       "end": "20:15",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "07:00",
-       "end": "09:00",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "09:00",
-       "end": "09:45",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "09:30",
-       "end": "10:30",
-       "activity": "Pilates",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "10:00",
-       "end": "11:30",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 1,
-       "start": "13:30",
-       "end": "14:15",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "16:15",
-       "end": "17:15",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "17:45",
-       "end": "18:30",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 1,
-       "start": "19:00",
-       "end": "21:00",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "06:00",
-       "end": "08:00",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "09:00",
-       "end": "10:00",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "10:00",
-       "end": "11:30",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "12:00",
-       "end": "12:45",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "13:15",
-       "end": "14:15",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 2,
-       "start": "13:45",
-       "end": "14:45",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "14:15",
-       "end": "15:15",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "15:15",
-       "end": "16:15",
-       "activity": "Spin & Core",
-       "area": null,
+       "activity": "Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 2,
        "start": "18:15",
        "end": "19:15",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "18:45",
-       "end": "19:30",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 2,
-       "start": "20:00",
-       "end": "20:45",
-       "activity": "Spin & Core",
-       "area": null,
+       "activity": "(Starts September 23) _ - winnipeg.ca/dropinfitness up-to-date schedule information.",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "06:30",
-       "end": "08:30",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
+       "start": "09:00",
+       "end": "09:50",
+       "activity": "Bone Building",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 3,
-       "start": "08:30",
+       "start": "09:00",
        "end": "10:00",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 3,
-       "start": "10:30",
-       "end": "12:30",
-       "activity": "Bootcamp",
-       "area": null,
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "12:30",
-       "end": "13:15",
-       "activity": "Spin & Core",
-       "area": null,
+       "start": "10:00",
+       "end": "10:50",
+       "activity": "Deep Aqua",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "10:00",
+       "end": "11:00",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "13:45",
+       "start": "11:00",
+       "end": "11:50",
+       "activity": "Aqualite Shallow",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "11:15",
+       "end": "12:00",
+       "activity": "Pilates",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "12:15",
+       "end": "13:00",
+       "activity": "Zumba Gold",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "14:00",
        "end": "14:45",
-       "activity": "Bootcamp",
-       "area": null,
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "15:15",
-       "end": "17:15",
-       "activity": "Bootcamp",
-       "area": null,
+       "start": "17:00",
+       "end": "17:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "17:45",
-       "end": "19:15",
-       "activity": "Spin & Core",
-       "area": null,
+       "start": "18:00",
+       "end": "18:50",
+       "activity": "Zumba",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 3,
-       "start": "19:15",
-       "end": "20:00",
-       "activity": "Pilates",
-       "area": null,
-       "category": "fitness"
+       "start": "18:00",
+       "end": "19:00",
+       "activity": "Drop-in",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 4,
-       "start": "06:00",
-       "end": "08:00",
-       "activity": "Pilates",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "08:00",
-       "end": "09:00",
-       "activity": "Spin & Core",
-       "area": null,
+       "start": "10:00",
+       "end": "10:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 4,
        "start": "11:00",
-       "end": "13:00",
-       "activity": "Tai Chi",
-       "area": null,
+       "end": "11:45",
+       "activity": "Fit For Life",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "11:00",
+       "end": "11:50",
+       "activity": "Chair Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "12:00",
+       "end": "12:50",
+       "activity": "Therapeutic Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 4,
        "start": "13:00",
        "end": "14:00",
-       "activity": "Bootcamp",
-       "area": null,
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 4,
-       "start": "14:00",
-       "end": "15:30",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 4,
-       "start": "16:00",
-       "end": "17:00",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 4,
-       "start": "16:30",
-       "end": "18:00",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 4,
-       "start": "18:30",
-       "end": "19:30",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "06:30",
-       "end": "07:30",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "07:00",
-       "end": "08:00",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "08:30",
-       "end": "09:30",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
+       "start": "17:00",
+       "end": "17:50",
+       "activity": "_ _ _ _ _ Last updated",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 5,
        "start": "09:00",
-       "end": "10:00",
-       "activity": "Tai Chi",
-       "area": null,
+       "end": "10:15",
+       "activity": "(Starts September 26) Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 5,
        "start": "10:00",
-       "end": "10:45",
-       "activity": "Spin & Core",
-       "area": null,
+       "end": "10:50",
+       "activity": "Weights",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 5,
-       "start": "11:15",
-       "end": "13:15",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 5,
-       "start": "11:45",
-       "end": "13:15",
-       "activity": "Spin & Core",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "13:15",
-       "end": "14:15",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "13:45",
-       "end": "14:45",
-       "activity": "Bootcamp",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 5,
-       "start": "14:45",
-       "end": "15:45",
-       "activity": "Pilates",
-       "area": null,
-       "category": "fitness"
+       "start": "11:00",
+       "end": "11:50",
+       "activity": "_ _ _ _ _ _ _ _ , September 1, 2026",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       },
       {
        "day": 6,
-       "start": "06:00",
-       "end": "07:30",
-       "activity": "Spin & Core",
-       "area": null,
+       "start": "09:15",
+       "end": "10:15",
+       "activity": "Zumba Gold",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "06:30",
-       "end": "08:00",
-       "activity": "Tai Chi",
-       "area": null,
-       "category": "fitness"
-      },
-      {
-       "day": 6,
-       "start": "10:00",
-       "end": "11:00",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
       },
       {
        "day": 6,
        "start": "10:30",
-       "end": "12:00",
-       "activity": "Bootcamp",
-       "area": null,
+       "end": "11:15",
+       "activity": "Yoga",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
        "category": "fitness"
       },
       {
        "day": 6,
-       "start": "12:30",
-       "end": "13:30",
-       "activity": "Volleyball",
-       "area": null,
-       "category": "gym"
-      },
-      {
-       "day": 6,
-       "start": "13:30",
-       "end": "14:15",
-       "activity": "Drop-in Basketball",
-       "area": null,
-       "category": "gym"
+       "start": "11:30",
+       "end": "12:30",
+       "activity": "_ _ _ _ _ _ _ _ Reserve an available For registration information, Hours are subject to",
+       "area": "Schedule effective September 8 \u2013 December 19, 2026",
+       "category": "other"
       }
      ],
      "parse": {
-      "strategy": "sample",
-      "counts": {},
+      "strategy": "words",
+      "counts": {
+       "tables": 0,
+       "words": 50,
+       "lines": 231
+      },
       "status": "ok"
      }
     }
    ]
   },
   {
-   "id": "example-west-end-pool",
-   "name": "Example West End Pool",
-   "url": null,
-   "address": null,
+   "id": "sergeant-tommy-prince-place-pool",
+   "name": "Sergeant Tommy Prince Place Pool",
+   "url": "https://www.winnipeg.ca/recreation-leisure/pools/indoor-pools/sergeant-tommy-prince-place-pool",
+   "address": "90 Sinclair St",
    "schedules": [
     {
-     "title": "Sample schedule (fictional)",
+     "title": "September 27 - December 12, 2026",
      "season": null,
-     "pdf_url": null,
-     "valid_from": "2026-09-10",
-     "valid_to": "2027-03-09",
-     "closures": [
-      {
-       "date": "2026-12-25",
-       "note": "Closed December 25 (sample)"
-      }
-     ],
+     "pdf_url": "https://www.winnipeg.ca/media/4577",
+     "valid_from": "2026-09-27",
+     "valid_to": "2026-12-12",
+     "closures": [],
      "sessions": [
       {
        "day": 0,
        "start": "06:30",
-       "end": "07:30",
-       "activity": "Waterslide Swim",
+       "end": "09:00",
+       "activity": "Lap swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 0,
-       "start": "07:30",
-       "end": "08:30",
-       "activity": "Aquafit",
+       "start": "06:30",
+       "end": "20:15",
+       "activity": "Showers and Locker Room Availability",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "06:30",
+       "end": "21:30",
+       "activity": "_ Aqualite Combo",
        "area": null,
        "category": "swim"
       },
       {
        "day": 0,
-       "start": "08:30",
-       "end": "09:30",
-       "activity": "Waterslide Swim",
+       "start": "09:00",
+       "end": "16:45",
+       "activity": "Public Swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 0,
-       "start": "09:30",
-       "end": "11:30",
-       "activity": "Waterslide Swim",
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "In\u2013Person Registration",
        "area": null,
-       "category": "swim"
+       "category": "other"
       },
       {
        "day": 0,
-       "start": "12:00",
-       "end": "13:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "13:00",
-       "end": "14:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "16:00",
-       "end": "18:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "18:00",
-       "end": "19:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 0,
-       "start": "19:30",
-       "end": "20:30",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "06:00",
-       "end": "06:45",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "06:45",
-       "end": "08:45",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "07:15",
-       "end": "08:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
-       "start": "08:15",
-       "end": "10:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 1,
        "start": "10:15",
-       "end": "11:45",
-       "activity": "Lane Swim",
+       "end": "11:00",
+       "activity": "Drop\u2013In Aquafit",
        "area": null,
        "category": "swim"
       },
       {
        "day": 1,
-       "start": "12:15",
-       "end": "14:15",
-       "activity": "Waterslide Swim",
+       "start": "06:30",
+       "end": "09:00",
+       "activity": "Free youth swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 1,
-       "start": "14:15",
-       "end": "15:15",
-       "activity": "Waterslide Swim",
+       "start": "06:30",
+       "end": "20:45",
+       "activity": "Showers and Locker Room Availability",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:30",
+       "end": "21:30",
+       "activity": "Free Admission",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "09:00",
+       "end": "18:00",
+       "activity": "Public Swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 1,
-       "start": "15:15",
-       "end": "16:45",
-       "activity": "Lane Swim",
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "In\u2013Person Registration",
        "area": null,
-       "category": "swim"
+       "category": "other"
       },
       {
        "day": 1,
-       "start": "16:45",
-       "end": "17:45",
-       "activity": "Aquafit",
+       "start": "17:00",
+       "end": "21:30",
+       "activity": "Free Admission",
        "area": null,
-       "category": "swim"
+       "category": "other"
       },
       {
        "day": 1,
-       "start": "19:45",
+       "start": "17:00",
+       "end": "21:30",
+       "activity": "Gymnasium",
+       "area": null,
+       "category": "gym"
+      },
+      {
+       "day": 1,
+       "start": "18:30",
        "end": "20:30",
-       "activity": "Leisure Swim",
+       "activity": "Reduced Admission Fees (Pool use only)",
        "area": null,
        "category": "swim"
       },
       {
        "day": 2,
        "start": "06:30",
-       "end": "08:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "08:00",
        "end": "09:00",
-       "activity": "Lane Swim",
+       "activity": "Lap swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 2,
-       "start": "08:30",
-       "end": "10:00",
-       "activity": "Waterslide Swim",
+       "start": "06:30",
+       "end": "20:15",
+       "activity": "Showers and Locker Room Availability",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "06:30",
+       "end": "21:30",
+       "activity": "_ Aqualite Combo",
        "area": null,
        "category": "swim"
       },
       {
        "day": 2,
-       "start": "12:00",
-       "end": "12:45",
-       "activity": "Waterslide Swim",
+       "start": "09:00",
+       "end": "20:00",
+       "activity": "Limited Space",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "lessons and/or the",
        "area": null,
        "category": "swim"
       },
       {
        "day": 2,
-       "start": "12:30",
-       "end": "14:30",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "15:30",
-       "end": "16:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "16:30",
-       "end": "18:00",
-       "activity": "Lane Swim",
+       "start": "10:15",
+       "end": "11:00",
+       "activity": "Drop\u2013In Aquafit",
        "area": null,
        "category": "swim"
       },
       {
        "day": 2,
        "start": "17:00",
-       "end": "17:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "17:45",
-       "end": "19:45",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "18:15",
-       "end": "19:15",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "19:15",
        "end": "20:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 2,
-       "start": "19:45",
-       "end": "20:45",
-       "activity": "Lane Swim",
+       "activity": "Public Swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 3,
-       "start": "07:00",
-       "end": "08:30",
-       "activity": "Leisure Swim",
+       "start": "06:30",
+       "end": "09:00",
+       "activity": "Lap swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 3,
-       "start": "08:30",
-       "end": "10:30",
-       "activity": "Leisure Swim",
+       "start": "06:30",
+       "end": "20:15",
+       "activity": "Showers and Locker Room Availability",
        "area": null,
-       "category": "swim"
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:30",
+       "end": "21:30",
+       "activity": "Free Admission",
+       "area": null,
+       "category": "other"
       },
       {
        "day": 3,
        "start": "09:00",
-       "end": "11:00",
-       "activity": "Lane Swim",
+       "end": "20:00",
+       "activity": "Limited Space",
        "area": null,
-       "category": "swim"
+       "category": "other"
       },
       {
        "day": 3,
-       "start": "11:00",
-       "end": "12:00",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "12:00",
-       "end": "13:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "15:30",
-       "end": "17:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "17:30",
-       "end": "19:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 3,
-       "start": "19:00",
-       "end": "19:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "06:00",
-       "end": "07:00",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "07:30",
-       "end": "08:30",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
        "start": "09:00",
-       "end": "10:00",
-       "activity": "Lane Swim",
+       "end": "21:30",
+       "activity": "Swimming Counts! Program.",
        "area": null,
        "category": "swim"
       },
       {
-       "day": 4,
-       "start": "10:30",
-       "end": "12:00",
-       "activity": "Aquafit",
+       "day": 3,
+       "start": "10:00",
+       "end": "13:00",
+       "activity": "Public Swim",
        "area": null,
        "category": "swim"
       },
       {
-       "day": 4,
+       "day": 3,
        "start": "12:00",
        "end": "13:00",
-       "activity": "Lane Swim",
+       "activity": "Free Admission",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "12:00",
+       "end": "13:00",
+       "activity": "Gymnasium",
+       "area": null,
+       "category": "gym"
+      },
+      {
+       "day": 4,
+       "start": "06:30",
+       "end": "09:00",
+       "activity": "Loonie/toonie swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 4,
-       "start": "15:00",
-       "end": "16:00",
-       "activity": "Lane Swim",
+       "start": "06:30",
+       "end": "19:15",
+       "activity": "Showers and Locker Room Availability",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:30",
+       "end": "21:30",
+       "activity": "_ Aqualite Combo",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "09:00",
+       "end": "16:30",
+       "activity": "Public Swim",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "In\u2013Person Registration",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "10:15",
+       "end": "11:00",
+       "activity": "Drop\u2013In Aquafit",
        "area": null,
        "category": "swim"
       },
       {
        "day": 4,
        "start": "16:30",
-       "end": "17:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "17:30",
        "end": "19:00",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 4,
-       "start": "19:00",
-       "end": "20:00",
-       "activity": "Aquafit",
+       "activity": "Reduced Admission Fees (Pool use only)",
        "area": null,
        "category": "swim"
       },
       {
        "day": 5,
-       "start": "06:00",
-       "end": "07:30",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "08:00",
-       "end": "10:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "10:00",
-       "end": "10:45",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "10:45",
-       "end": "12:45",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "12:45",
-       "end": "13:30",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "13:15",
-       "end": "14:45",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "15:15",
-       "end": "16:00",
-       "activity": "Aquafit",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 5,
-       "start": "15:45",
-       "end": "16:45",
-       "activity": "Leisure Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "07:00",
-       "end": "07:45",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "07:45",
-       "end": "08:45",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "08:45",
-       "end": "09:45",
-       "activity": "Waterslide Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "09:15",
-       "end": "10:00",
-       "activity": "Lane Swim",
-       "area": null,
-       "category": "swim"
-      },
-      {
-       "day": 6,
-       "start": "10:00",
+       "start": "09:00",
        "end": "11:00",
-       "activity": "Lane Swim",
+       "activity": "Loonie/toonie swim",
        "area": null,
        "category": "swim"
       },
       {
-       "day": 6,
+       "day": 5,
+       "start": "09:00",
+       "end": "21:15",
+       "activity": "Showers and Locker Room Availability",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "September 25, 2026",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "_ Aqualite Combo",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "11:00",
+       "end": "12:45",
+       "activity": "Public Swim",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
        "start": "11:30",
-       "end": "13:30",
-       "activity": "Lane Swim",
+       "end": "12:15",
+       "activity": "Drop\u2013In Aquafit",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "16:00",
+       "end": "18:30",
+       "activity": "Free youth swim",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "19:00",
+       "end": "21:00",
+       "activity": "Reduced Admission Fees (Pool use only)",
        "area": null,
        "category": "swim"
       },
       {
        "day": 6,
-       "start": "13:30",
-       "end": "14:30",
-       "activity": "Waterslide Swim",
+       "start": "09:00",
+       "end": "11:45",
+       "activity": "Public Swim",
        "area": null,
        "category": "swim"
       },
       {
        "day": 6,
-       "start": "14:30",
-       "end": "15:15",
-       "activity": "Waterslide Swim",
+       "start": "09:00",
+       "end": "17:15",
+       "activity": "Showers and Locker Room Availability",
        "area": null,
-       "category": "swim"
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "Fitness Centre",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "21:30",
+       "activity": "go to using your Active Living Call 311 or visit to those over 16 years the shallow end will be",
+       "area": null,
+       "category": "other"
       },
       {
        "day": 6,
        "start": "15:00",
        "end": "16:00",
-       "activity": "Waterslide Swim",
+       "activity": "_ Free swim",
        "area": null,
        "category": "swim"
       },
@@ -2746,14 +1339,960 @@
        "day": 6,
        "start": "16:00",
        "end": "17:00",
-       "activity": "Waterslide Swim",
+       "activity": "Reduced Admission Fees (Pool use only)",
        "area": null,
        "category": "swim"
       }
      ],
      "parse": {
-      "strategy": "sample",
-      "counts": {},
+      "strategy": "words",
+      "counts": {
+       "tables": 0,
+       "words": 50,
+       "lines": 210
+      },
+      "status": "ok"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-james-assiniboia-centennial-pool",
+   "name": "St. James Assiniboia Centennial Pool",
+   "url": "https://www.winnipeg.ca/recreation-leisure/pools/indoor-pools/st-james-assiniboia-centennial-pool",
+   "address": "644 Parkdale St",
+   "schedules": [
+    {
+     "title": "September 27 - December 12, 2026",
+     "season": null,
+     "pdf_url": "https://www.winnipeg.ca/media/4581",
+     "valid_from": "2026-09-27",
+     "valid_to": "2026-12-12",
+     "closures": [],
+     "sessions": [
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "11:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "06:30",
+       "end": "20:00",
+       "activity": "vviissiitt wwiinnnniippeegg..ccaa//ppoooollss over 16 years of age over 16 years of age must supervised by must supervis",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Aqualite classes",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "08:30",
+       "end": "08:50",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "08:30",
+       "end": "10:30",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "08:50",
+       "end": "09:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "11:00",
+       "end": "13:15",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "13:15",
+       "end": "16:30",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "13:15",
+       "end": "17:00",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 0,
+       "start": "20:00",
+       "end": "20:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "06:30",
+       "end": "20:00",
+       "activity": "wwiinnnniippeegg..ccaa//ccmmss//rreeccrreeaattiioonn//lleeiissuurree//rreeggiissttrraattiioonn..ssttmm.. ffoorr uupp--tt",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "08:00",
+       "end": "11:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Aqualite classes",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "08:30",
+       "end": "08:50",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "08:50",
+       "end": "09:30",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "11:00",
+       "end": "13:15",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "11:00",
+       "end": "13:15",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "13:00",
+       "end": "20:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 1,
+       "start": "13:15",
+       "end": "18:30",
+       "activity": "Aqualite-Combo",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "11:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "06:30",
+       "end": "20:00",
+       "activity": "sscchheedduullee iinnffoorrmmaattiioonn.. adult supervision. adult supervision.",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Free swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "08:30",
+       "end": "08:50",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "08:30",
+       "end": "10:30",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "08:50",
+       "end": "09:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "11:00",
+       "end": "13:45",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "13:45",
+       "end": "16:45",
+       "activity": "Reduced admission fees",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 2,
+       "start": "20:00",
+       "end": "20:30",
+       "activity": "Aqualite-Combo",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "20:00",
+       "end": "20:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "06:30",
+       "end": "20:00",
+       "activity": "Persons under the Persons under the",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "08:00",
+       "end": "11:45",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Aqualite classes",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "08:30",
+       "end": "08:50",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "08:50",
+       "end": "09:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "11:45",
+       "end": "13:15",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "11:45",
+       "end": "13:15",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 3,
+       "start": "13:15",
+       "end": "16:30",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "13:15",
+       "end": "17:00",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "20:00",
+       "end": "20:30",
+       "activity": "Aqualite-Combo",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 3,
+       "start": "20:00",
+       "end": "20:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "08:00",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:00",
+       "end": "20:30",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "06:30",
+       "end": "20:00",
+       "activity": "age of 8 are not age of 8 are not Last updated",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "08:00",
+       "end": "11:45",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Aqualite classes",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "08:30",
+       "end": "08:50",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "08:30",
+       "end": "10:30",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "08:50",
+       "end": "09:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "11:45",
+       "end": "13:15",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "11:45",
+       "end": "13:15",
+       "activity": "Shallow lap jog",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "13:15",
+       "end": "17:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "13:15",
+       "end": "20:30",
+       "activity": "Aqualite-Combo",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "17:00",
+       "end": "19:00",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 4,
+       "start": "19:00",
+       "end": "20:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "09:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "09:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "17:45",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "07:00",
+       "end": "20:00",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 5,
+       "start": "07:30",
+       "end": "19:30",
+       "activity": "permitted on the permitted on the September 25, 2026",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "12:00",
+       "end": "13:00",
+       "activity": "Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "12:00",
+       "end": "17:00",
+       "activity": "45 p.m. _ Free youth swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "13:00",
+       "end": "14:30",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 5,
+       "start": "14:30",
+       "end": "17:00",
+       "activity": "45 p.m.",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "18:00",
+       "end": "20:00",
+       "activity": "Reduced admission fees",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "17:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "17:00",
+       "activity": "Public swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "21:00",
+       "activity": "Fitness centre",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "fitness"
+      },
+      {
+       "day": 6,
+       "start": "09:00",
+       "end": "21:00",
+       "activity": "Sauna\u2019s",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "09:30",
+       "end": "20:30",
+       "activity": "iinnffoorrmmaattiioonn,, ggoo ttoo cchhaannggee.. CCaallll 331111 oorr restricted to those restricted to those the age o",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      },
+      {
+       "day": 6,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "Lap swim",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "swim"
+      },
+      {
+       "day": 6,
+       "start": "20:00",
+       "end": "21:00",
+       "activity": "_ Limited space",
+       "area": "Schedule effective September 27 \u2013 December 12, 2026",
+       "category": "other"
+      }
+     ],
+     "parse": {
+      "strategy": "words",
+      "counts": {
+       "tables": 0,
+       "words": 87,
+       "lines": 343
+      },
+      "status": "ok"
+     }
+    },
+    {
+     "title": "September 8 - December 19, 2026",
+     "season": null,
+     "pdf_url": "https://www.winnipeg.ca/media/4583",
+     "valid_from": "2026-09-08",
+     "valid_to": "2026-12-19",
+     "closures": [],
+     "sessions": [
+      {
+       "day": 0,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "08:30",
+       "end": "09:30",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Beginner Yoga",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Fit for Life",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "17:00",
+       "end": "18:00",
+       "activity": "(Starts September 21) Abs, Butts, Thighs",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 0,
+       "start": "18:00",
+       "end": "19:00",
+       "activity": "(Starts September 21) Muscle Boot Camp",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 0,
+       "start": "19:00",
+       "end": "20:00",
+       "activity": "(Starts September 21) using your Active Living go to change. Call 311 or visit",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 1,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "_ _ Cardio, Core & More",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 1,
+       "start": "09:45",
+       "end": "10:30",
+       "activity": "(Starts September 22) _ _ _ membership. go to winnipeg.ca/cms/recreation/leisure/registration.stm. winnipeg.ca/pools for",
+       "area": null,
+       "category": "swim"
+      },
+      {
+       "day": 2,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "08:30",
+       "end": "09:30",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "09:15",
+       "end": "10:15",
+       "activity": "Blastin Bootcamp",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Fit for Life",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "17:15",
+       "end": "18:00",
+       "activity": "Zumba",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 2,
+       "start": "18:05",
+       "end": "19:05",
+       "activity": "_ winnipeg.ca/dropinfitness schedule information.",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "_ _ _ Beginner Yoga",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "17:00",
+       "end": "18:00",
+       "activity": "(Starts September 24) Beginner Yoga",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "18:00",
+       "end": "19:00",
+       "activity": "(Starts September 24) Muscle Boot Camp",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 3,
+       "start": "19:00",
+       "end": "20:00",
+       "activity": "(Starts September 24)",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 4,
+       "start": "08:05",
+       "end": "08:50",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "08:30",
+       "end": "09:30",
+       "activity": "Weights",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Beginner Yoga",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "09:30",
+       "end": "10:30",
+       "activity": "Fitness Fix",
+       "area": null,
+       "category": "fitness"
+      },
+      {
+       "day": 4,
+       "start": "10:45",
+       "end": "11:45",
+       "activity": "_ _ Last updated",
+       "area": null,
+       "category": "other"
+      },
+      {
+       "day": 5,
+       "start": "11:45",
+       "end": "12:45",
+       "activity": "_ _ _ _ , September 1, 2026",
+       "area": null,
+       "category": "other"
+      }
+     ],
+     "parse": {
+      "strategy": "words",
+      "counts": {
+       "tables": 0,
+       "words": 25,
+       "lines": 84
+      },
       "status": "ok"
      }
     }
