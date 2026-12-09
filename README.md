@@ -12,10 +12,15 @@ as a calendar, instead of a separate PDF per facility.
 - Pick facilities and activity types (swim, fitness, gym & sports, skate,
   track) in the sidebar. Choices are remembered, and the URL can be shared.
 - Click any activity for details and a link to the source PDF.
+- **Last scraped** is shown in the header (green = OK, amber = not scraped yet
+  or a weekly run looks missed, red = the last scrape failed and older data is
+  shown). The sidebar's **Data** panel gives the exact time and the next check.
+- **Dark mode**: the header button cycles Auto (follows the device) → Light → Dark.
 - Keyboard: ← → to move, `t` for today, `d` / `w` to switch views.
 
-The site is plain HTML, CSS and JavaScript with no build step. A daily GitHub
-Action downloads the PDFs, reads them, and commits `site/data/schedules.json`.
+The site is plain HTML, CSS and JavaScript with no build step. A weekly GitHub
+Action (Mondays, early morning Winnipeg time) downloads the PDFs, reads them,
+and commits `site/data/schedules.json` and `site/data/scrape.json`.
 
 ```
 scraper/            Python: crawl winnipeg.ca, download PDFs, parse, build JSON
@@ -27,7 +32,8 @@ scraper/            Python: crawl winnipeg.ca, download PDFs, parse, build JSON
 overrides/          hand-entered schedules for PDFs the parser can't read
 site/               the website (deployed to GitHub Pages)
   data/schedules.json   the data the page loads
-  data/report.json      per-PDF parse status (also under "Data status" on the page)
+  data/report.json      per-PDF parse status (also under "Data" on the page)
+  data/scrape.json      when the last scrape ran and whether it worked
 data/raw/           text extracted from each PDF, committed so changes show in diffs
 tests/              parser and crawler tests
 ```
@@ -61,7 +67,7 @@ cd site && python -m http.server 8000   # open http://localhost:8000
 
 After the first real run:
 
-1. Open the site, expand **Data status** in the sidebar (or read
+1. Open the site, expand **Schedules read** in the sidebar's Data panel (or read
    `site/data/report.json`). Each PDF is listed with the number of times
    found and `ok` / `partial` / `failed`.
 2. Spot-check a few facilities against their PDFs.
@@ -94,8 +100,11 @@ times. Schedules published as web pages rather than PDFs are not read yet.
 ### Recommended: GitHub Pages + GitHub Actions (free)
 
 This repo is already set up for it. `.github/workflows/update-and-deploy.yml`
-runs every morning, on manual dispatch, and on every push to `main`. It
-re-scrapes, commits any changed data, and deploys `site/` to GitHub Pages.
+runs every Monday at 11:17 UTC, on manual dispatch, and on every push to
+`main`. It re-scrapes, commits the data and scrape status, and deploys `site/`
+to GitHub Pages. To change the day or time, edit the `cron` line and the
+matching `SCRAPE_*_UTC` constants at the top of `site/app.js` (they drive the
+"Next check" label).
 
 1. **Merge this work into `main`.** Push the branch and open a pull request,
    or merge locally. The deploy workflow only runs from `main`.
@@ -109,7 +118,7 @@ re-scrapes, commits any changed data, and deploys `site/` to GitHub Pages.
 4. **Run it once.** Go to *Actions → Update schedules and deploy → Run
    workflow*. When it finishes, the site is at
    `https://<your-username>.github.io/wpg-rec-schedule/`. Check the step log
-   and the **Data status** panel (see above).
+   and the **Data** panel (see above).
 5. **Public or private repo:** Pages on a *private* repo needs a paid GitHub
    plan (Pro, Team or Enterprise). On the free plan, make the repo public.
    Nothing in it is secret.
@@ -117,9 +126,9 @@ re-scrapes, commits any changed data, and deploys `site/` to GitHub Pages.
 Notes:
 
 - Scheduled workflows on a public repo are paused after **60 days without
-  repository activity**. The daily data commits normally count as activity,
-  but if schedules don't change for two months GitHub may email you to
-  re-enable the workflow. One click fixes it.
+  repository activity**. Each weekly run commits `scrape.json`, which keeps the
+  repo active. If GitHub ever does pause it, it emails you and one click
+  re-enables it.
 - Cron runs in UTC and can start a few minutes late. That's fine here.
 
 ### Custom domain (optional, about $15/year)
@@ -142,7 +151,7 @@ Notes:
 | **Netlify** | Same idea, also free for this size. Good deploy previews on pull requests. |
 | **Vercel** | Works, but its strengths (server rendering) aren't needed here. |
 
-You don't need a server or database: the data changes at most daily and is a
+You don't need a server or database: the data changes at most weekly and is a
 few hundred KB of JSON.
 
 ### Before you share it widely
@@ -150,7 +159,7 @@ few hundred KB of JSON.
 - **It's unofficial.** Keep the footer disclaimer and link to the source PDFs.
   Don't use the City's logo or styling, so no one mistakes it for a City site.
 - **Be a polite scraper.** The crawler identifies itself, waits a second
-  between requests, and runs once a day. Keep it that way. You could also
+  between requests, and runs once a week. You could also
   email the City (311 or the recreation department) to say the site exists. They
   may tell you about format changes, or offer a better feed.
 - **Accuracy.** Schedules change mid-season, and parsing can be wrong. The

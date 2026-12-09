@@ -14,6 +14,19 @@ const FACILITY_COLORS = [
 ];
 const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const STORE_KEY = "wpg-rec-schedule:v1";
+const THEME_KEY = "wpg-rec-theme";
+// Must match the cron in .github/workflows/update-and-deploy.yml ("17 11 * * 1").
+const SCRAPE_WEEKDAY_UTC = 1, SCRAPE_HOUR_UTC = 11, SCRAPE_MINUTE_UTC = 17;
+const CHECK_SVG = () => {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "14"); svg.setAttribute("height", "14");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", "m5 12.5 4.5 4.5L19 7.5"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#fff");
+  p.setAttribute("stroke-width", "3"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+  svg.append(p);
+  return svg;
+};
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -68,6 +81,7 @@ const state = {
   selected: new Set(),
   cats: new Set(CATEGORIES.map((c) => c.id)),
   search: "",
+  scrape: null,          // contents of data/scrape.json, if present
 };
 
 function saveState() {
@@ -210,36 +224,43 @@ function render() {
 function renderSidebar() {
   const list = $("#fac-list");
   const q = state.search.toLowerCase();
+  $("#fac-count").textContent = `${state.selected.size}/${state.facilities.length}`;
   list.replaceChildren(...state.facilities
     .filter((f) => !q || f.name.toLowerCase().includes(q) || (f.address || "").toLowerCase().includes(q))
     .map((f) => {
       const st = statusText(f, today());
-      return h("li", {}, h("label", {},
+      return h("li", {}, h("label.fac-row", { "--fc": f.color },
         h("input", {
           type: "checkbox", checked: state.selected.has(f.id),
           onchange: (e) => { e.target.checked ? state.selected.add(f.id) : state.selected.delete(f.id); render(); },
         }),
-        h("span.swatch", { style: { background: f.color } }),
+        h("span.check", { "aria-hidden": "true" }, CHECK_SVG()),
         h("span", {},
           h("span.fac-name", {}, f.name),
-          h("span" + (st.open ? ".fac-state.is-open" : ".fac-state"), {}, st.text))));
+          h("span.fac-state", {}, h("span.status-dot" + (st.open ? ".ok" : "")), st.text))));
     }));
 
   $("#cat-chips").replaceChildren(...CATEGORIES.map((c) => h("button.chip", {
     "aria-pressed": String(state.cats.has(c.id)),
+    "--cc": `var(--c-${c.id})`,
     onclick: () => { state.cats.has(c.id) ? state.cats.delete(c.id) : state.cats.add(c.id); render(); },
-  }, h("span.dot", { style: { background: `var(--c-${c.id})` } }), c.label)));
+  }, h("span.dot"), c.label)));
 }
 
 function renderToolbar() {
   document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-  const label = state.view === "day"
-    ? fmtDate(state.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })
-    : (() => {
-        const a = startOfWeek(state.date), b = addDays(a, 6);
-        return `${fmtDate(a, { month: "short", day: "numeric" })} – ${fmtDate(b, { month: "short", day: "numeric", year: "numeric" })}`;
-      })();
-  $("#range-label").textContent = label;
+  const t = today();
+  if (state.view === "day") {
+    $("#range-label").textContent = fmtDate(state.date, { weekday: "long", month: "long", day: "numeric" });
+    const diff = Math.round((state.date - t) / 864e5);
+    const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff === -1 ? "Yesterday" : null;
+    $("#range-sub").textContent = [rel, state.date.getFullYear()].filter(Boolean).join(" · ");
+  } else {
+    const a = startOfWeek(state.date), b = addDays(a, 6);
+    $("#range-label").textContent = `${fmtDate(a, { month: "short", day: "numeric" })} – ${fmtDate(b, { month: "short", day: "numeric" })}`;
+    const thisWeek = iso(startOfWeek(t)) === iso(a);
+    $("#range-sub").textContent = [thisWeek ? "This week" : null, b.getFullYear()].filter(Boolean).join(" · ");
+  }
   $("#date-pick").value = iso(state.date);
 }
 
@@ -273,20 +294,20 @@ function windowEl(fac, date, win, px, slot) {
     onclick: () => showWindow(fac, date, win),
   },
   h("span.t", {}, fmtTime(win.start, true).replace(" ", "")),
-  h("span.a", {}, `${n}`));
+  h("span.a", {}, `${n}×`));
 }
 
 function showWindow(fac, date, win) {
   $("#detail-body").replaceChildren(
+    h("div.d-kicker", { "--c": fac.color }, "Facility"),
     h("h3", {}, fac.name),
-    h("div", { style: { color: "var(--muted)" } }, `${fmtDate(date, { weekday: "long", month: "short", day: "numeric" })}, ${fmtRange(win.start, win.end)}`),
-    h("ul.win-list", {}, win.items.sort((a, b) => a.start - b.start).map((s) => h("li", {},
-      h("span.dot", { style: { background: `var(--c-${s.category})` } }),
+    h("div.d-sub", {}, `${fmtDate(date, { weekday: "long", month: "short", day: "numeric" })} · ${fmtRange(win.start, win.end)}`),
+    h("ul.win-list", {}, win.items.sort((a, b) => a.start - b.start).map((s) => h("li", { "--c": `var(--c-${s.category})` },
       h("span.win-time", {}, fmtRange(s.start, s.end)),
       h("span", {}, s.activity, s.area ? h("span.muted", {}, ` · ${s.area}`) : null)))),
-    h("p", {}, h("button.link-btn", { type: "button", onclick: () => {
+    h("div.d-actions", {}, h("button.btn", { type: "button", onclick: () => {
       $("#detail").close(); state.view = "day"; state.date = date; render();
-    } }, "Open this day →")));
+    } }, "Open this day")));
   $("#detail").showModal();
 }
 
@@ -298,7 +319,7 @@ function renderCalendar() {
     cal.replaceChildren();
     $("#cal-wrap").hidden = true;
     empty.hidden = false;
-    empty.textContent = "Choose one or more facilities to see their schedules.";
+    $("#empty-text").textContent = "Choose one or more facilities to see their schedules.";
     return;
   }
   $("#cal-wrap").hidden = false;
@@ -324,22 +345,23 @@ function renderCalendar() {
   const isToday = (d) => iso(d) === iso(today());
 
   cal.style.setProperty("--cols", columns.length);
-  cal.style.setProperty("--min-col", state.view === "day" ? "170px" : `${Math.max(130, facs.length * 46)}px`);
+  cal.style.setProperty("--min-col", state.view === "day" ? "170px" : `${Math.max(120, facs.length * 34)}px`);
 
   const heads = columns.map((c) => {
     if (c.fac) {
       const st = statusText(c.fac, c.date);
       const cl = closuresOn(c.fac, c.date);
       return h("div.head", {},
-        h("div.head-title", {}, h("span.swatch", { style: { background: c.fac.color } }), h("span", { title: c.fac.name }, c.fac.name)),
-        h("div" + (st.open ? ".head-sub.is-open" : ".head-sub"), {}, st.text),
-        cl.length ? h("div.warn", { title: cl.map((x) => x.note).join("\n") }, "⚠ Closure listed for this date") : null);
+        h("div.head-title", {}, h("span.swatch", { style: { background: c.fac.color } }), h("span.name", { title: c.fac.name }, c.fac.name)),
+        h("div", {},
+          h("span.pill" + (st.open ? ".open" : ""), {}, st.open ? h("span.status-dot.ok") : null, st.text),
+          cl.length ? h("span.pill.warn-pill", { title: cl.map((x) => x.note).join("\n") }, "⚠ Closure") : null));
     }
     const cl = facs.flatMap((f) => closuresOn(f, c.date).map((x) => `${f.name}: ${x.note}`));
-    return h("div.head" + (isToday(c.date) ? ".today" : ""), {},
-      h("div.head-title", {}, `${DAY_SHORT[dow(c.date)]} ${c.date.getDate()}`),
-      h("div.head-sub", {}, fmtDate(c.date, { month: "short" })),
-      cl.length ? h("div.warn", { title: cl.join("\n") }, `⚠ ${cl.length} closure${cl.length > 1 ? "s" : ""}`) : null);
+    return h("div.head.day-head" + (isToday(c.date) ? ".today" : ""), {},
+      h("div.dname", {}, DAY_SHORT[dow(c.date)]),
+      h("div.dnum", {}, String(c.date.getDate())),
+      cl.length ? h("div", {}, h("span.pill.warn-pill", { title: cl.join("\n") }, `⚠ ${cl.length}`)) : null);
   });
 
   const ticks = [];
@@ -385,7 +407,7 @@ function renderCalendar() {
 
   if (!allShown.length) {
     empty.hidden = false;
-    empty.textContent = state.view === "day"
+    $("#empty-text").textContent = state.view === "day"
       ? "No drop-in times match on this day. Try another day, more facilities, or more activity types."
       : "No drop-in times match this week.";
   }
@@ -394,26 +416,106 @@ function renderCalendar() {
 function showDetail(s) {
   const date = state.view === "day" ? state.date : addDays(startOfWeek(state.date), s.day);
   const sch = s.sched;
+  const cat = CATEGORIES.find((c) => c.id === s.category) || { label: s.category };
   $("#detail-body").replaceChildren(
+    h("div.d-kicker", { "--c": `var(--c-${s.category})` }, cat.label),
     h("h3", {}, s.activity),
-    h("div", { style: { color: "var(--muted)" } }, s.fac.name),
+    h("div.d-sub", {}, `${fmtDate(date, { weekday: "long", month: "short", day: "numeric" })} · ${fmtRange(s.start, s.end)}`),
     h("dl", {},
-      h("dt", {}, "When"), h("dd", {}, `${fmtDate(date, { weekday: "long", month: "short", day: "numeric" })}, ${fmtRange(s.start, s.end)}`),
+      h("dt", {}, "Where"), h("dd", {}, s.fac.name),
       s.area ? [h("dt", {}, "Area"), h("dd", {}, s.area)] : null,
-      h("dt", {}, "Type"), h("dd", {}, (CATEGORIES.find((c) => c.id === s.category) || { label: s.category }).label),
       s.fac.address ? [h("dt", {}, "Address"), h("dd", {}, s.fac.address)] : null,
       h("dt", {}, "Schedule"), h("dd", {}, sch.pdf_url ? h("a", { href: sch.pdf_url, target: "_blank", rel: "noopener" }, sch.title) : sch.title),
-      s.fac.url ? [h("dt", {}, "Facility"), h("dd", {}, h("a", { href: s.fac.url, target: "_blank", rel: "noopener" }, "City of Winnipeg page"))] : null));
+      s.fac.url ? [h("dt", {}, "More"), h("dd", {}, h("a", { href: s.fac.url, target: "_blank", rel: "noopener" }, "City of Winnipeg page"))] : null));
   $("#detail").showModal();
 }
 
 function renderStatus() {
-  const rows = state.facilities.flatMap((f) => f.schedules.map((s) => h("tr", {},
+  const scheds = state.facilities.flatMap((f) => f.schedules.map((s) => ({ f, s })));
+  const ok = scheds.filter(({ s }) => s.parse.status === "ok").length;
+  $("#status-summary").textContent = `(${ok}/${scheds.length} OK)`;
+  const rows = scheds.map(({ f, s }) => h("tr", {},
     h("td", {}, f.name, h("br"), s.pdf_url ? h("a", { href: s.pdf_url, target: "_blank", rel: "noopener" }, s.title) : s.title),
-    h("td." + s.parse.status, {}, `${s.sessions.length} times`, h("br"), s.parse.status))));
+    h("td." + s.parse.status, {}, `${s.sessions.length} times`, h("br"), s.parse.status)));
   $("#status-body").replaceChildren(
-    h("p", {}, "Each schedule is read automatically. If one looks wrong, compare it with its PDF."),
+    h("p", {}, "Each PDF is read automatically. If a schedule looks wrong, compare it with its PDF."),
     h("table", {}, h("tbody", {}, rows)));
+}
+
+// ---------------------------------------------------------------- scrape status
+
+/** The next scheduled run of the weekly GitHub Action, in local time. */
+function nextScrape(from = new Date()) {
+  const d = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate(), SCRAPE_HOUR_UTC, SCRAPE_MINUTE_UTC));
+  d.setUTCDate(d.getUTCDate() + ((SCRAPE_WEEKDAY_UTC - d.getUTCDay() + 7) % 7));
+  if (d <= from) d.setUTCDate(d.getUTCDate() + 7);
+  return d;
+}
+
+function ago(date) {
+  const mins = Math.round((Date.now() - date) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} h ago`;
+  const days = Math.round(hrs / 24);
+  return days === 1 ? "yesterday" : `${days} days ago`;
+}
+
+function renderScrape() {
+  const sc = state.scrape;
+  const data = state.data;
+  const longFmt = (d) => d.toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const dot = $("#scrape-dot"), text = $("#scrape-text"), pill = $("#scrape-pill");
+  const rows = [];
+  if (!sc || !sc.last_run_at) {
+    dot.className = "status-dot warn";
+    text.textContent = data && data.sample ? "Not scraped yet" : "Scrape time unknown";
+    pill.title = "The weekly scrape hasn't run yet.";
+    rows.push(["Last scraped", "Not yet"]);
+  } else {
+    const last = new Date(sc.last_run_at);
+    const success = sc.last_success_at ? new Date(sc.last_success_at) : null;
+    if (sc.last_run_ok) {
+      const stale = Date.now() - last > 9 * 864e5; // a weekly run was missed
+      dot.className = "status-dot " + (stale ? "warn" : "ok");
+      text.replaceChildren(h("span.hide-sm", {}, "Scraped "), ago(last));
+      pill.title = `Last scraped ${longFmt(last)}${stale ? " (a weekly run looks missed)" : ""}`;
+    } else {
+      dot.className = "status-dot bad";
+      text.replaceChildren("Scrape failed", success ? h("span.hide-sm", {}, ` · data from ${ago(success)}`) : "");
+      pill.title = `${sc.message || "Last scrape failed"} (${longFmt(last)})`;
+    }
+    rows.push(["Last scraped", longFmt(last)]);
+    if (!sc.last_run_ok) rows.push(["Result", sc.message || "Failed", "bad"], ["Last success", success ? longFmt(success) : "Never"]);
+    else rows.push(["Found", `${sc.facilities} facilities, ${sc.sessions} times`]);
+  }
+  if (data && !data.sample) rows.push(["Schedules changed", longFmt(new Date(data.generated_at))]);
+  rows.push(["Next check", longFmt(nextScrape())]);
+  $("#data-list").replaceChildren(...rows.flatMap(([k, v, cls]) => [h("dt", {}, k), h("dd" + (cls ? "." + cls : ""), {}, v)]));
+}
+
+// ---------------------------------------------------------------- theme
+
+function applyTheme(mode) {
+  const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const btn = $("#theme-btn");
+  btn.dataset.mode = mode;
+  const label = { auto: "Theme: match system", light: "Theme: light", dark: "Theme: dark" }[mode];
+  btn.setAttribute("aria-label", `${label}. Click to change.`);
+  btn.title = label;
+}
+
+function initTheme() {
+  let mode = localStorage.getItem(THEME_KEY) || "auto";
+  applyTheme(mode);
+  $("#theme-btn").addEventListener("click", () => {
+    mode = { auto: "light", light: "dark", dark: "auto" }[mode];
+    localStorage.setItem(THEME_KEY, mode);
+    applyTheme(mode);
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
 }
 
 // ---------------------------------------------------------------- events
@@ -428,6 +530,12 @@ function bind() {
   $("#select-none").addEventListener("click", () => { state.selected.clear(); render(); });
   $("#fac-search").addEventListener("input", (e) => { state.search = e.target.value; renderSidebar(); });
   const sb = $("#sidebar"), tg = $("#toggle-sidebar");
+  $("#scrape-pill").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (getComputedStyle(tg).display !== "none") { sb.classList.add("open"); tg.setAttribute("aria-expanded", "true"); }
+    $("#data-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    $("#data-panel").animate([{ boxShadow: "0 0 0 3px var(--accent)" }, { boxShadow: "var(--shadow)" }], { duration: 900 });
+  });
   tg.addEventListener("click", () => { const o = sb.classList.toggle("open"); tg.setAttribute("aria-expanded", String(o)); });
   document.addEventListener("click", (e) => {
     if (sb.classList.contains("open") && !sb.contains(e.target) && !tg.contains(e.target)) {
@@ -443,7 +551,7 @@ function bind() {
     else if (e.key === "w") { state.view = "week"; render(); }
   });
   // Keep "open now" and the red line current.
-  setInterval(() => { renderSidebar(); renderCalendar(); }, 60_000);
+  setInterval(() => { renderSidebar(); renderCalendar(); renderScrape(); }, 60_000);
 }
 
 function scrollToNow() {
@@ -453,6 +561,7 @@ function scrollToNow() {
 }
 
 async function main() {
+  initTheme();
   loadState();
   bind();
   let data;
@@ -460,21 +569,19 @@ async function main() {
     const r = await fetch("data/schedules.json", { cache: "no-cache" });
     data = await r.json();
   } catch (err) {
+    $("#cal-wrap").hidden = true;
     $("#empty").hidden = false;
-    $("#empty").textContent = "Couldn't load schedule data.";
+    $("#empty-text").textContent = "Couldn't load schedule data.";
     return;
   }
+  try {
+    const r = await fetch("data/scrape.json", { cache: "no-cache" });
+    if (r.ok) state.scrape = await r.json();
+  } catch { /* not scraped yet */ }
   ingest(data);
   $("#sample-banner").hidden = !data.sample;
   if (data.source) $("#source-link").href = data.source;
-  let checked = data.generated_at;
-  try {
-    const r = await fetch("data/checked.json", { cache: "no-cache" });
-    if (r.ok) checked = (await r.json()).checked_at || checked;
-  } catch { /* optional file */ }
-  const short = (s) => new Date(s).toLocaleDateString("en-CA", { month: "short", day: "numeric" });
-  $("#updated").textContent = `Schedules checked ${short(checked)}`;
-  $("#updated").title = `Last checked ${new Date(checked).toString()}\nLast changed ${new Date(data.generated_at).toString()}`;
+  renderScrape();
   renderStatus();
   render();
   scrollToNow();

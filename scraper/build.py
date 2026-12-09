@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "scraper" / "config.json"
 OUT = ROOT / "site" / "data" / "schedules.json"
 REPORT = ROOT / "site" / "data" / "report.json"
-CHECKED = ROOT / "site" / "data" / "checked.json"   # not committed; deployed with the site
+STATUS = ROOT / "site" / "data" / "scrape.json"     # when the last scrape ran and how it went
 RAW = ROOT / "data" / "raw"
 PDFS = ROOT / "data" / "pdfs"
 OVERRIDES = ROOT / "overrides"
@@ -62,6 +62,26 @@ def build_schedule(fac_id: str, pdf_path: Path, link_text: str, url: str | None,
             "status": "ok" if n >= 5 else ("partial" if n else "failed"),
         },
     }
+
+
+def write_status(run_at: str, ok: bool, message: str, facilities: int = 0, sessions: int = 0):
+    """Record this run for the "Last scraped" label on the page."""
+    prev = {}
+    if STATUS.exists():
+        try:
+            prev = json.loads(STATUS.read_text())
+        except Exception:
+            pass
+    status = {
+        "last_run_at": run_at,
+        "last_run_ok": ok,
+        "message": message,
+        "last_success_at": run_at if ok else prev.get("last_success_at"),
+        "facilities": facilities if ok else prev.get("facilities", 0),
+        "sessions": sessions if ok else prev.get("sessions", 0),
+    }
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    STATUS.write_text(json.dumps(status, indent=1) + "\n")
 
 
 def apply_overrides(facilities: dict[str, dict]):
@@ -102,6 +122,16 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
 
+    run_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        return run(args, run_at)
+    except Exception as exc:
+        log(f"build failed: {exc!r}")
+        write_status(run_at, False, f"Scrape failed: {type(exc).__name__}")
+        return 1
+
+
+def run(args, run_at: str) -> int:
     cfg = json.loads(CONFIG.read_text())
     aliases = cfg.get("facility_aliases", {})
     facilities: dict[str, dict] = {}
@@ -156,7 +186,7 @@ def main(argv=None) -> int:
 
     total = sum(len(s["sessions"]) for f in kept for s in f["schedules"])
     data = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": run_at,
         "source": cfg["start_pages"][0],
         "sample": False,
         "facilities": kept,
@@ -175,12 +205,14 @@ def main(argv=None) -> int:
     log(f"total: {len(kept)} facilities, {total} sessions (previous build: {prev_total})")
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report_data, indent=1) + "\n")
-    CHECKED.write_text(json.dumps({"checked_at": data["generated_at"]}) + "\n")
     min_ratio = cfg.get("min_session_ratio", 0.5)
     if not args.force and (total == 0 or (prev_total and total < prev_total * min_ratio)):
         log("sanity check failed: keeping the previous schedules.json (use --force to override)")
+        write_status(run_at, False, f"Found {total} times (last good run: {prev_total}); kept previous data")
         return 1
-    # Keep the old timestamp when nothing changed, so daily runs don't commit noise.
+    write_status(run_at, True, "OK", len(kept), total)
+    # Keep the old timestamp when nothing changed, so a run with no changes
+    # only touches scrape.json.
     if prev and not prev.get("sample") and prev.get("facilities") == data["facilities"]:
         data["generated_at"] = prev["generated_at"]
     args.out.parent.mkdir(parents=True, exist_ok=True)

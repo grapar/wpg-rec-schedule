@@ -2,8 +2,9 @@ name: Update schedules and deploy
 
 on:
   schedule:
-    # Every day at 11:17 UTC (5:17 am in Winnipeg during CST, 6:17 am during CDT).
-    - cron: "17 11 * * *"
+    # Weekly, Mondays at 11:17 UTC (5:17 am in Winnipeg during CST, 6:17 am during CDT).
+    # The page's "next check" label assumes this day; update site/app.js (SCRAPE_WEEKDAY) if you change it.
+    - cron: "17 11 * * 1"
   workflow_dispatch:
     inputs:
       force:
@@ -54,11 +55,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/schedules.json site/data/report.json data/raw || true
+          # scrape.json changes on every run, which also keeps the weekly
+          # schedule from being paused by GitHub's 60-day inactivity rule.
+          git add site/data/schedules.json site/data/report.json site/data/scrape.json data/raw || true
           if git diff --cached --quiet; then
             echo "No schedule changes."
           else
-            git commit -m "Update schedules from winnipeg.ca"
+            git commit -m "Weekly schedule scrape"
             git push
           fi
 

@@ -4,4 +4,3 @@ __pycache__/
 data/pdfs/
 .venv/
 node_modules/
-site/data/checked.json
