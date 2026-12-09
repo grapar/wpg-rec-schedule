@@ -168,12 +168,12 @@ def fmt(mins: int) -> str:
 
 CATEGORY_RULES = [
     ("hours", r"\b(facility|building|centre|center|pool|complex)\s+hours\b|\bhours of operation\b|\bopen hours\b"),
-    ("swim", r"swim|aqua|lane|pool|lesson|slide|diving|deep water|hot tub|whirlpool|wading"),
+    ("swim", r"swim|aqua|lane|pool|lesson|slide|diving|deep water|hot tub|whirlpool|wading|lap jog|water walk"),
     ("skate", r"skat|hockey|shinny|ice\b|arena"),
     ("gym", r"basketball|volleyball|pickleball|badminton|soccer|futsal|gym\b|gymnasium|sports?\b|table tennis|floor hockey"),
     ("track", r"track|walking|running"),
     ("fitness", r"fit|yoga|spin|cycl|zumba|pilates|strength|cardio|boot ?camp|hiit|barre|stretch|tai chi|"
-                r"weight|core|circuit|conditioning|dance|step|kettlebell|tabata|bootcamp|mobility|class"),
+                r"weight|core|circuit|abs\b|butt|thigh|glute|conditioning|dance|step|kettlebell|tabata|bootcamp|mobility|class"),
 ]
 
 
