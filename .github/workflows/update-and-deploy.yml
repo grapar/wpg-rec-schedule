@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, Main]
     paths:
       - "site/**"
       - "scraper/**"
