@@ -116,7 +116,7 @@ function ingest(data) {
         state.sessions.push({
           fac: byId[f.id], sched: sch, day: s.day,
           start: toMin(s.start), end: toMin(s.end),
-          activity: s.activity, area: s.area, category: s.category || "other",
+          activity: s.activity, area: s.area, category: s.category || "other", note: s.note || null,
         });
       }
     }
@@ -275,12 +275,13 @@ function blockEl(s, top, height, { showFacility, slot }) {
   return h("button.block", {
     style: { top: `${top}px`, height: `${Math.max(height - 2, 16)}px`, ...place(s.lane, s.lanes, slot) },
     "--c": color,
-    title: `${fmtRange(s.start, s.end)} ${s.activity}${showFacility ? " · " + s.fac.name : ""}`,
+    title: `${fmtRange(s.start, s.end)} ${s.activity}${s.note ? " (" + s.note + ")" : ""}${showFacility ? " · " + s.fac.name : ""}`,
     onclick: () => showDetail(s),
   },
   h("span.t", {}, fmtRange(s.start, s.end)),
   h("span.a", {}, s.activity),
-  showFacility ? h("span.f", {}, s.fac.name) : (s.area ? h("span.f", {}, s.area) : null));
+  showFacility ? h("span.f", {}, s.fac.name) : (s.area ? h("span.f", {}, s.area) : null),
+  s.note ? h("span.n", {}, s.note) : null);
 }
 
 /** A window of back-to-back activities at one facility (week view). */
@@ -303,7 +304,7 @@ function showWindow(fac, date, win) {
     h("div.d-sub", {}, `${fmtDate(date, { weekday: "long", month: "short", day: "numeric" })} · ${fmtRange(win.start, win.end)}`),
     h("ul.win-list", {}, win.items.sort((a, b) => a.start - b.start).map((s) => h("li", { "--c": `var(--c-${s.category})` },
       h("span.win-time", {}, fmtRange(s.start, s.end)),
-      h("span", {}, s.activity, s.area ? h("span.muted", {}, ` · ${s.area}`) : null)))),
+      h("span", {}, s.activity, s.note ? h("span.muted", {}, ` · ${s.note}`) : null)))),
     h("div.d-actions", {}, h("button.btn", { type: "button", onclick: () => {
       $("#detail").close(); state.view = "day"; state.date = date; render();
     } }, "Open this day")));
@@ -372,7 +373,9 @@ function renderCalendar() {
 
   // Week view: one lane per facility inside each day. With few facilities
   // there is room for each activity; otherwise show merged time windows.
-  const detailed = facs.length === 1;
+  // One facility, and no day needs more than three side-by-side lanes.
+  const detailed = facs.length === 1 &&
+    colSessions.every((list) => Math.max(0, ...packLanes(list.map((x) => ({ ...x }))).map((x) => x.lanes)) <= 3);
   const cols = columns.map((c, i) => {
     const kids = [];
     if (c.fac) {
@@ -423,6 +426,7 @@ function showDetail(s) {
     h("dl", {},
       h("dt", {}, "Where"), h("dd", {}, s.fac.name),
       s.area ? [h("dt", {}, "Area"), h("dd", {}, s.area)] : null,
+      s.note ? [h("dt", {}, "Note"), h("dd", {}, s.note)] : null,
       s.fac.address ? [h("dt", {}, "Address"), h("dd", {}, s.fac.address)] : null,
       h("dt", {}, "Schedule"), h("dd", {}, sch.pdf_url ? h("a", { href: sch.pdf_url, target: "_blank", rel: "noopener" }, sch.title) : sch.title),
       s.fac.url ? [h("dt", {}, "More"), h("dd", {}, h("a", { href: s.fac.url, target: "_blank", rel: "noopener" }, "City of Winnipeg page"))] : null));
@@ -464,7 +468,7 @@ function ago(date) {
 function renderScrape() {
   const sc = state.scrape;
   const data = state.data;
-  const longFmt = (d) => d.toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const longFmt = (d) => d.toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(/\.m\./g, "m").replace(/ (a|p)m/, "$1m");
   const dot = $("#scrape-dot"), text = $("#scrape-text"), pill = $("#scrape-pill");
   const rows = [];
   if (!sc || !sc.last_run_at) {
